@@ -90,6 +90,18 @@ nav.main a.nl[aria-current="page"]{background:var(--park-blue);color:var(--on-bl
 .promise b{font-family:var(--display);font-size:1.05rem;display:block}
 .promise span{color:var(--muted)}
 
+/* ---------- veterinary condition finder ---------- */
+.cfind{display:flex;flex-direction:column;gap:14px}
+.cfind .lib-search{max-width:560px}
+.cfind-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.cfind-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cfind-list{gap:8px}.cfind-list a{padding:9px 10px;border-radius:12px}.cfind-list b{font-size:.9rem}.cfind-list span{font-size:.78rem}.cfind-list em{font-size:.64rem}}
+.cfind-list a{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:inherit;text-decoration:none;min-width:0}
+.cfind-list a:hover,.cfind-list a:focus-visible{border-color:var(--park-blue)}
+.cfind-list b{font-size:1rem;line-height:1.3}
+.cfind-list span{font-size:.85rem;color:var(--muted)}
+.cfind-list em{font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--park-green)}
+.cfind-list a[hidden]{display:none}
 /* ---------- articles ---------- */
 .article{max-width:760px;display:flex;flex-direction:column;gap:14px}
 .article h2{font-size:clamp(1.35rem,2.4vw,1.7rem);margin-top:18px}
@@ -808,7 +820,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
     <nav class="main" id="mainNav" aria-label="Main">
       <div class="item"><a class="nl" href="#retail">Retail Pharmacy</a><div class="sub"><div><a href="#retail">Transfers and refills</a><a href="#discount">$9 for 90 days</a><a href="#insurance">Insurance</a><a href="#service">Fast, reliable service</a><a href="#otc">Over-the-counter products</a><a href="#supplements">Supplements</a></div></div></div>
       <div class="item"><a class="nl" href="#compounding">Human Compounding</a><div class="sub"><div><a href="#hormone-therapy">Hormone therapy</a><a href="#ldn">Low-dose naltrexone (LDN)</a><a href="#mcas">Mast cell activation (MCAS)</a><a href="#medications">Medication library</a><span class="subhead">Browse by condition</span><div class="cond"><a href="/medications/#people-skin">Skin and hair</a><a href="/medications/#people-men">Men's and sexual health</a><a href="/medications/#people-pain">Pain and inflammation</a><a href="/medications/#people-thy">Thyroid</a><a href="/medications/#people-endo">Endocrine and metabolic</a><a href="/medications/#people-heart">Heart and blood pressure</a><a href="/medications/#people-gi">Stomach and digestion</a><a href="/medications/#people-behav">Behavior, mood and sleep</a><a href="/medications/#people-neuro">Seizures and nerve pain</a><a href="/medications/#people-allergy">Allergy and breathing</a><a href="/medications/#people-abx">Infections and parasites</a><a href="/medications/#people-immune">Immune and cancer care</a><a href="/medications/#people-uro">Kidney and urinary</a><a href="/medications/#people-liver">Liver support</a><a href="/medications/#people-nutr">Vitamins and nutrients</a><a href="/medications/#people-numb">Numbing and anesthetics</a><a href="/medications/#people-eent">Eye, ear and nose</a><a href="/medications/#people-oral">Mouth and throat</a></div></div></div></div>
-      <div class="item"><a class="nl" href="#veterinary">Veterinary Pharmacy</a><div class="sub"><div><a href="#fip">FIP medication</a><a href="#vet-lunch">Lunch and learn for vet teams</a><a href="#medications">Medication library</a><span class="subhead">Browse by condition</span><div class="cond"><a href="/medications/#pets-heart">Heart and blood pressure</a><a href="/medications/#pets-uro">Kidney and urinary</a><a href="/medications/#pets-endo">Endocrine and metabolic</a><a href="/medications/#pets-gi">Stomach and digestion</a><a href="/medications/#pets-liver">Liver support</a><a href="/medications/#pets-abx">Infections and parasites</a><a href="/medications/#pets-immune">Immune and cancer care</a><a href="/medications/#pets-neuro">Seizures and nerve pain</a><a href="/medications/#pets-behav">Behavior, mood and sleep</a><a href="/medications/#pets-pain">Pain and inflammation</a><a href="/medications/#pets-skin">Skin and hair</a><a href="/medications/#pets-allergy">Allergy and breathing</a><a href="/medications/#pets-nutr">Vitamins and nutrients</a><a href="/medications/#pets-eent">Eye, ear and nose</a></div></div></div></div>
+      <div class="item"><a class="nl" href="#veterinary">Veterinary Pharmacy</a><div class="sub"><div><a href="#fip">FIP medication</a><a href="#vet-clinics">For veterinary clinics</a><a href="#vet-lunch">Lunch and learn for vet teams</a><a href="#medications">Medication library</a><span class="subhead">Condition guides</span><div class="cond"><a href="#vet-cushings">Cushing's disease (dogs)</a><a href="#vet-seizures">Seizures and epilepsy</a><a href="#vet-heart">Heart disease</a><a href="#vet-kidney">Kidney disease (cats)</a><a href="#learn-cat-thyroid">Hyperthyroidism (cats)</a><a href="#fip">FIP (cats)</a><a href="#learn-vet-anxiety">Anxiety and vet visits</a><a href="#vet-exotics">Exotics, zoo and wildlife</a><a href="#vet-horses">Horses</a><a href="#veterinary" data-find="1">All conditions A to Z</a></div><span class="subhead">Browse by condition</span><div class="cond"><a href="/medications/#pets-heart">Heart and blood pressure</a><a href="/medications/#pets-uro">Kidney and urinary</a><a href="/medications/#pets-endo">Endocrine and metabolic</a><a href="/medications/#pets-gi">Stomach and digestion</a><a href="/medications/#pets-liver">Liver support</a><a href="/medications/#pets-abx">Infections and parasites</a><a href="/medications/#pets-immune">Immune and cancer care</a><a href="/medications/#pets-neuro">Seizures and nerve pain</a><a href="/medications/#pets-behav">Behavior, mood and sleep</a><a href="/medications/#pets-pain">Pain and inflammation</a><a href="/medications/#pets-skin">Skin and hair</a><a href="/medications/#pets-allergy">Allergy and breathing</a><a href="/medications/#pets-nutr">Vitamins and nutrients</a><a href="/medications/#pets-eent">Eye, ear and nose</a></div></div></div></div>
       <div class="item"><a class="nl" href="#prescribers">For Prescribers</a></div>
       <div class="item"><a class="nl" href="#about">About Us</a><div class="sub"><div><a href="#about">Our team</a><a href="#quality">Quality and sourcing</a><a href="#choose">How to choose a compounding pharmacy</a><a href="#learn">Health articles</a><a href="#areas">Areas we serve</a></div></div></div>
       <div class="item"><a class="nl" href="#contact">Contact</a></div>
@@ -1651,8 +1663,8 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
       <div class="lead">
         <span class="eyebrow">Veterinary pharmacy</span>
         <h1>Compounding for the patient who won't take the standard tablet.</h1>
-        <p class="lede">And a pharmacy team your office can actually reach. We compound for dogs, cats, exotics and other animals, subject to formulation review.</p>
-        <div class="btns"><a class="btn primary" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Call 407-977-9779</a><a class="btn ghost" href="#fip">FIP medication</a></div>
+        <p class="lede">And a pharmacy team your office can actually reach. We compound for dogs, cats, exotics, horses, and zoo and wildlife patients, subject to formulation review.</p>
+        <div class="btns"><a class="btn primary" href="#vet-find" data-find="1"><svg><use href="#i-search"/></svg>Find your pet's condition</a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Call 407-977-9779</a><a class="btn ghost" href="#fip">FIP medication</a></div>
       </div>
       <div class="stack" style="gap:18px;min-width:0">
       <img class="petphoto" src="/photos/bennie-running.jpg" alt="Bennie, a golden puppy, running across the grass" width="1200" height="800">
@@ -1669,6 +1681,22 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
   </section>
   <section class="band">
     <div class="wrap stack" style="gap:28px">
+      <div class="stack cfind" id="vet-find">
+        <div class="head" style="margin:0"><span class="eyebrow">Find your pet's condition</span><h2>Look up a condition.</h2><p class="lede">Type a condition, a symptom or a medication name, then open the guide or the list of medications we compound for it.</p></div>
+        <label class="lib-search"><svg><use href="#i-search"/></svg><span class="sr">Search conditions</span><input id="cfindQ" type="search" placeholder="e.g. seizures, kidney, itchy skin, Cushing's, rabbit" autocomplete="off"></label>
+        <div class="cfind-list" id="cfindList"><a href="/medications/#pets-allergy" data-k="allergies and itchy skin dogs and cats itch scratching atopy dermatitis antihistamine cyclosporine allergies and itchy skin itch scratching atopy dermatitis antihistamine cyclosporine"><em>Medications</em><b>Allergies and itchy skin</b><span>Dogs and cats</span></a><a href="#learn-vet-anxiety" data-k="anxiety and vet-visit stress dogs and cats fear travel noise fireworks thunderstorm gabapentin trazodone behavior anxiety and vet-visit stress fear travel noise fireworks thunderstorm gabapentin trazodone behavior"><em>Guide</em><b>Anxiety and vet-visit stress</b><span>Dogs and cats</span></a><a href="/medications/#pets-behav" data-k="appetite loss cats and dogs not eating weight loss mirtazapine cyproheptadine appetite loss not eating weight loss mirtazapine cyproheptadine"><em>Medications</em><b>Appetite loss</b><span>Cats and dogs</span></a><a href="/medications/#pets-pain" data-k="arthritis and pain dogs and cats joint pain limping meloxicam carprofen amantadine gabapentin arthritis and pain joint pain limping meloxicam carprofen amantadine gabapentin"><em>Medications</em><b>Arthritis and pain</b><span>Dogs and cats</span></a><a href="/medications/#pets-allergy" data-k="asthma and airway disease cats and dogs cough wheeze breathing terbutaline theophylline bronchitis asthma and airway disease cough wheeze breathing terbutaline theophylline bronchitis"><em>Medications</em><b>Asthma and airway disease</b><span>Cats and dogs</span></a><a href="/medications/#pets-behav" data-k="behavior problems dogs and cats aggression compulsive urine marking separation fluoxetine clomipramine behavior problems aggression compulsive urine marking separation fluoxetine clomipramine"><em>Medications</em><b>Behavior problems</b><span>Dogs and cats</span></a><a href="/medications/#pets-uro" data-k="bladder stones and urinary problems dogs and cats urinary blockage crystals cystitis potassium citrate prazosin bladder stones and urinary problems urinary blockage crystals cystitis potassium citrate prazosin"><em>Medications</em><b>Bladder stones and urinary problems</b><span>Dogs and cats</span></a><a href="/medications/#pets-immune" data-k="cancer dogs and cats lymphoma mast cell tumor chlorambucil piroxicam oncology cancer lymphoma mast cell tumor chlorambucil piroxicam oncology"><em>Medications</em><b>Cancer</b><span>Dogs and cats</span></a><a href="/medications/#pets-behav" data-k="cognitive decline in older dogs dogs senior dementia confusion selegiline cognitive decline in older dogs senior dementia confusion selegiline"><em>Medications</em><b>Cognitive decline in older dogs</b><span>Dogs</span></a><a href="/medications/#pets-gi" data-k="constipation and megacolon cats cisapride constipated constipation and megacolon cisapride constipated"><em>Medications</em><b>Constipation and megacolon</b><span>Cats</span></a><a href="#vet-cushings" data-k="cushing's disease dogs hyperadrenocorticism trilostane adrenal pituitary cortisol endocrine cushings disease hyperadrenocorticism trilostane adrenal pituitary cortisol endocrine"><em>Guide</em><b>Cushing's disease</b><span>Dogs</span></a><a href="/medications/#pets-gi" data-k="diarrhea, colitis and ibd dogs and cats inflammatory bowel metronidazole tylosin budesonide diarrhea, colitis and ibd inflammatory bowel metronidazole tylosin budesonide"><em>Medications</em><b>Diarrhea, colitis and IBD</b><span>Dogs and cats</span></a><a href="/medications/#pets-eent" data-k="ear infections dogs and cats otitis ear pack yeast ear infections otitis ear pack yeast"><em>Medications</em><b>Ear infections</b><span>Dogs and cats</span></a><a href="/medications/#pets-eent" data-k="eye conditions dogs and cats dry eye ophthalmology eye conditions dry eye ophthalmology"><em>Medications</em><b>Eye conditions</b><span>Dogs and cats</span></a><a href="#fip" data-k="feline infectious peritonitis (fip) cats fip gs-441524 gs441524 coronavirus feline infectious peritonitis (fip) fip gs-441524 gs441524 coronavirus"><em>Guide</em><b>Feline infectious peritonitis (FIP)</b><span>Cats</span></a><a href="/medications/#pets-abx" data-k="fungal infections and ringworm dogs, cats and exotics itraconazole terbinafine fluconazole yeast fungal infections and ringworm itraconazole terbinafine fluconazole yeast"><em>Medications</em><b>Fungal infections and ringworm</b><span>Dogs, cats and exotics</span></a><a href="#vet-heart" data-k="heart disease and heart failure dogs and cats cardiomyopathy mitral valve murmur pimobendan furosemide cardiology heart disease and heart failure cardiomyopathy mitral valve murmur pimobendan furosemide cardiology"><em>Guide</em><b>Heart disease and heart failure</b><span>Dogs and cats</span></a><a href="/medications/#pets-abx" data-k="herpesvirus cats famciclovir eye sneezing upper respiratory herpesvirus famciclovir eye sneezing upper respiratory"><em>Medications</em><b>Herpesvirus</b><span>Cats</span></a><a href="#vet-heart" data-k="high blood pressure cats and dogs hypertension amlodipine telmisartan high blood pressure hypertension amlodipine telmisartan"><em>Guide</em><b>High blood pressure</b><span>Cats and dogs</span></a><a href="#learn-cat-thyroid" data-k="hyperthyroidism cats thyroid methimazole ear gel overactive hyperthyroidism thyroid methimazole ear gel overactive"><em>Guide</em><b>Hyperthyroidism</b><span>Cats</span></a><a href="/medications/#pets-thy" data-k="hypothyroidism dogs thyroid levothyroxine underactive hypothyroidism thyroid levothyroxine underactive"><em>Medications</em><b>Hypothyroidism</b><span>Dogs</span></a><a href="/medications/#pets-immune" data-k="immune-mediated disease dogs and cats imha itp autoimmune prednisolone azathioprine mycophenolate immune-mediated disease imha itp autoimmune prednisolone azathioprine mycophenolate"><em>Medications</em><b>Immune-mediated disease</b><span>Dogs and cats</span></a><a href="/medications/#pets-abx" data-k="infections dogs, cats and exotics antibiotic bacterial doxycycline clindamycin enrofloxacin infections antibiotic bacterial doxycycline clindamycin enrofloxacin"><em>Medications</em><b>Infections</b><span>Dogs, cats and exotics</span></a><a href="#vet-kidney" data-k="kidney disease cats ckd renal phosphate binder calcitriol potassium kidney disease ckd renal phosphate binder calcitriol potassium"><em>Guide</em><b>Kidney disease</b><span>Cats</span></a><a href="/medications/#pets-liver" data-k="liver and gallbladder disease dogs and cats ursodiol sam-e milk thistle hepatic liver and gallbladder disease ursodiol sam-e milk thistle hepatic"><em>Medications</em><b>Liver and gallbladder disease</b><span>Dogs and cats</span></a><a href="/medications/#pets-gi" data-k="nausea, vomiting and motion sickness dogs and cats car sick maropitant ondansetron nausea, vomiting and motion sickness car sick maropitant ondansetron"><em>Medications</em><b>Nausea, vomiting and motion sickness</b><span>Dogs and cats</span></a><a href="/medications/#pets-abx" data-k="parasites dogs, cats and exotics coccidia giardia tapeworm ponazuril praziquantel worms parasites coccidia giardia tapeworm ponazuril praziquantel worms"><em>Medications</em><b>Parasites</b><span>Dogs, cats and exotics</span></a><a href="#vet-heart" data-k="pulmonary hypertension dogs sildenafil lungs pulmonary hypertension sildenafil lungs"><em>Guide</em><b>Pulmonary hypertension</b><span>Dogs</span></a><a href="#vet-seizures" data-k="seizures and epilepsy dogs and cats phenobarbital levetiracetam keppra potassium bromide zonisamide neurology seizures and epilepsy phenobarbital levetiracetam keppra potassium bromide zonisamide neurology"><em>Guide</em><b>Seizures and epilepsy</b><span>Dogs and cats</span></a><a href="/medications/#pets-gi" data-k="stomach ulcers and reflux dogs and cats famotidine omeprazole sucralfate acid stomach ulcers and reflux famotidine omeprazole sucralfate acid"><em>Medications</em><b>Stomach ulcers and reflux</b><span>Dogs and cats</span></a><a href="/medications/#pets-uro" data-k="urinary incontinence dogs leaking phenylpropanolamine des diethylstilbestrol spayed urinary incontinence leaking phenylpropanolamine des diethylstilbestrol spayed"><em>Medications</em><b>Urinary incontinence</b><span>Dogs</span></a><a href="#vet-exotics" data-k="exotic pets rabbits, birds, reptiles, ferrets and small mammals rabbit bird parrot reptile lizard snake turtle ferret guinea pig hamster chinchilla exotic pets rabbit bird parrot reptile lizard snake turtle ferret guinea pig hamster chinchilla"><em>Guide</em><b>Exotic pets</b><span>Rabbits, birds, reptiles, ferrets and small mammals</span></a><a href="#vet-exotics" data-k="zoo and wildlife patients zoo, sanctuary and rehabilitation zoo sanctuary rescue wildlife rehab zoo and wildlife patients zoo sanctuary rescue wildlife rehab"><em>Guide</em><b>Zoo and wildlife patients</b><span>Zoo, sanctuary and rehabilitation</span></a><a href="#vet-horses" data-k="horses horses, ponies and miniature horses equine horse pony paste horses equine horse pony paste"><em>Guide</em><b>Horses</b><span>Horses, ponies and miniature horses</span></a></div>
+        <p id="cfindNone" hidden style="margin:0;color:var(--muted)">No match. Try another word, <a href="#medications">search the medication library</a>, or call us at <span class="nw">407-977-9779</span>.</p>
+        <script>(function(){var q=document.getElementById('cfindQ'),L=document.getElementById('cfindList'),N=document.getElementById('cfindNone');if(!q||!L)return;function run(){var w=q.value.toLowerCase().replace(/[’']/g,"'").trim().split(/\s+/).filter(Boolean),n=0;L.querySelectorAll('a').forEach(function(a){var k=a.getAttribute('data-k').replace(/[’']/g,"'"),ok=w.every(function(x){return k.indexOf(x)>=0||k.indexOf(x.replace(/'/g,''))>=0});a.hidden=!ok;if(ok)n++});N.hidden=n>0}q.addEventListener('input',run);document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-find]');if(a){setTimeout(function(){var f=document.getElementById('vet-find');if(f){f.scrollIntoView();q.focus()}},60)}});})();</script>
+      </div>
+      <div class="stack" style="gap:18px">
+        <div class="head" style="margin:0"><span class="eyebrow">Who we compound for</span><h2>Dogs and cats, and every other patient your vet sees.</h2></div>
+        <div class="grid g4">
+          <a class="card" href="#learn-pets" style="text-decoration:none;color:inherit"><span class="ic g"><svg><use href="#i-paw"/></svg></span><h3>Dogs and cats</h3><p>Flavored liquids, treats, tiny capsules and ear gels in the exact dose your vet orders.</p><span class="textlink">Tips for giving medicine <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#vet-exotics" style="text-decoration:none;color:inherit"><span class="ic"><svg><use href="#i-paw"/></svg></span><h3>Exotic pets</h3><p>Rabbits, birds, reptiles, ferrets and small mammals, with accurate tiny doses and fruit flavors.</p><span class="textlink">Exotic pets <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#vet-horses" style="text-decoration:none;color:inherit"><span class="ic g"><svg><use href="#i-paw"/></svg></span><h3>Horses</h3><p>Pastes, flavored powders and suspensions for horses, ponies and miniature horses.</p><span class="textlink">Horses <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#vet-exotics" style="text-decoration:none;color:inherit"><span class="ic"><svg><use href="#i-paw"/></svg></span><h3>Zoo and wildlife</h3><p>For zoo, sanctuary and wildlife rehabilitation veterinarians, including forms that hide in food.</p><span class="textlink">Zoo and wildlife <svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
       <div class="grid g4">
         <div class="card"><span class="ic g"><svg><use href="#i-clock"/></svg></span><h3>Same day to 24 hours</h3><p>Most compounds are ready the same day or within 24 hours. We confirm timing when we receive the prescription.</p></div>
         <div class="card"><span class="ic"><svg><use href="#i-truck"/></svg></span><h3>Pickup or shipping</h3><p>Pick up in Oviedo, or we ship to Florida, Maine and Colorado.</p></div>
@@ -1683,6 +1711,25 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
         <div class="head" style="margin:0"><span class="eyebrow">Pet-friendly forms</span><h2>Medicine made to be taken.</h2></div>
         <div class="formgrid c3"><figure class="fcard"><img src="{{FORM:suspension-pet}}" alt="Flavored suspensions" loading="lazy" width="480" height="360"><figcaption><b>Flavored suspensions</b><span>Chicken, tuna, beef, bacon and more, dosed with an oral syringe.</span></figcaption></figure><figure class="fcard"><img src="{{FORM:plo}}" alt="Transdermal gels (PLO)" loading="lazy" width="480" height="360"><figcaption><b>Transdermal gels (PLO)</b><span>Pre-measured syringes of gel rubbed on the inner ear, for pets who won't take pills.</span></figcaption></figure><figure class="fcard"><img src="{{FORM:treat}}" alt="Chewable treats" loading="lazy" width="480" height="360"><figcaption><b>Chewable treats</b><span>Medication in a tasty chew your pet will take like a snack.</span></figcaption></figure><figure class="fcard"><img src="{{FORM:capsule}}" alt="Tiny capsules" loading="lazy" width="480" height="360"><figcaption><b>Tiny capsules</b><span>Capsules sized for small animals and easy to hide in food.</span></figcaption></figure><figure class="fcard"><img src="{{FORM:tablet}}" alt="Tablets" loading="lazy" width="480" height="360"><figcaption><b>Tablets</b><span>Custom-strength tablets for dogs and cats.</span></figcaption></figure><figure class="fcard"><img src="{{FORM:earpack}}" alt="Ear packs" loading="lazy" width="480" height="360"><figcaption><b>Ear packs</b><span>Long-acting ear medications in pre-filled syringes.</span></figcaption></figure></div><p class="note" style="border-left-color:var(--line)">Sample images for illustration. Actual devices and packaging may vary.</p>
       </div>
+      <div class="stack" style="gap:18px">
+        <div class="head" style="margin:0"><span class="eyebrow">For pet owners</span><h2>How it works.</h2><p class="lede">Your veterinarian decides on the medication. We make it in a form your pet will take, and you never have to chase anyone for it.</p></div>
+        <ol class="steps s3">
+          <li><b>Your vet sends the prescription</b><span>Ask your veterinarian to fax it to 407-977-0079 or call 407-977-9779. You can also ask them to name the form or flavor you'd like.</span></li>
+          <li><b>We call you</b><span>We'll confirm the price and timing. Most compounds are ready the same day or within 24 hours.</span></li>
+          <li><b>Pick up or we ship</b><span>Pick up in Oviedo, or we ship to Florida, Maine and Colorado. We'll show you how to give it.</span></li>
+        </ol>
+      </div>
+      <div class="stack" style="gap:14px">
+        <div class="head" style="margin:0"><span class="eyebrow">Why compound for pets</span><h2>When the standard tablet doesn't work.</h2></div>
+        <div class="grid g3">
+          <div class="card"><h3>The dose isn't made</h3><p>Cats, small dogs and exotics often need a fraction of the smallest tablet. We make the exact strength your vet orders.</p></div>
+          <div class="card"><h3>Your pet won't take it</h3><p>A chicken or tuna liquid, a chewable treat or a gel rubbed on the ear can end the twice-a-day struggle.</p></div>
+          <div class="card"><h3>Too many pills</h3><p>When your vet orders it, some medications can be combined, so there's less to give.</p></div>
+          <div class="card"><h3>An ingredient is a problem</h3><p>We can leave out dyes, xylitol and other ingredients your pet shouldn't have.</p></div>
+          <div class="card"><h3>It's discontinued or back-ordered</h3><p>We can often compound it or find a commercial source.</p></div>
+          <div class="card"><h3>Hard-to-find medications</h3><p>Including GS-441524 for cats with FIP, which we prioritize.</p></div>
+        </div>
+      </div>
       <div class="split">
         <div class="panel green"><span class="badge">Compounded</span><h3>Made here for your patient</h3><p>Custom strengths, flavors and forms prepared in our lab from a veterinary prescription. See the full list below.</p></div>
         <div class="panel blue"><span class="badge b">Stocked or sourced</span><h3>Commercial veterinary medications</h3><p>We also stock or order many commercial veterinary products. Call for current availability and prices. We'll match a lower cash price.</p></div>
@@ -1696,11 +1743,33 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
           <li><svg><use href="#i-check"/></svg><div><b>Include</b><span>Species, weight, drug, strength, dosage form, flavor preference, directions and quantity.</span></div></li>
           <li><svg><use href="#i-mail"/></svg><div><b>Medication reference</b><span>Ask us to email your office our current one-page list.</span></div></li>
         </ul>
-        <p style="border-top:1px solid rgba(255,255,255,.16);padding-top:14px;margin:0"><b>Want us to visit your clinic?</b> We'll bring lunch and show your team how we can help. <a class="textlink" href="#vet-lunch" style="color:inherit">Request a lunch and learn <svg><use href="#i-arrow"/></svg></a></p>
+        <p style="border-top:1px solid rgba(255,255,255,.16);padding-top:14px;margin:0"><b>Want us to visit your clinic?</b> We'll bring lunch and show your team how we can help. <a class="textlink" href="#vet-lunch" style="color:inherit">Request a lunch and learn <svg><use href="#i-arrow"/></svg></a> <a class="textlink" href="#vet-clinics" style="color:inherit;margin-left:12px">Information for clinics <svg><use href="#i-arrow"/></svg></a></p>
       </div>
       <div class="panel green" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
         <div class="stack" style="gap:6px;flex:1 1 320px;min-width:0"><span class="badge">Medication library</span><h3 style="font-size:1.35rem">Browse the pet medications we compound.</h3><p>Search by name or filter by what it's used for, dosage form and flavor. Not listed? Call us. We can often compound or source it.</p></div>
         <a class="btn primary" href="#medications">Open the medication library <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="stack" style="gap:14px">
+        <div class="head" style="margin:0"><span class="eyebrow">Guides for pet owners</span><h2>Read before you start.</h2></div>
+        <div class="grid g3">
+          <a class="card" href="#learn-pets" style="text-decoration:none;color:inherit"><h3>How to give your cat or dog liquid medicine</h3><span class="textlink">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#learn-cat-thyroid" style="text-decoration:none;color:inherit"><h3>Hyperthyroid cat? Methimazole ear gel vs. pills</h3><span class="textlink">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#learn-fip" style="text-decoration:none;color:inherit"><h3>What is FIP, and what is GS-441524?</h3><span class="textlink">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#learn-vet-anxiety" style="text-decoration:none;color:inherit"><h3>Pre-visit medication for anxious cats and dogs</h3><span class="textlink">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#vet-kidney" style="text-decoration:none;color:inherit"><h3>Kidney disease in cats</h3><span class="textlink">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card" href="#vet-seizures" style="text-decoration:none;color:inherit"><h3>Seizure medication for dogs and cats</h3><span class="textlink">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+      <div class="stack" style="gap:14px">
+        <div class="head" style="margin:0"><span class="eyebrow">Questions</span><h2>Pet owners often ask.</h2></div>
+        <div class="faq">
+          <details><summary>Do I need a prescription from my veterinarian?</summary><p>Yes. We prepare pet medications from a valid veterinary prescription. Ask your vet to fax it to 407-977-0079 or call 407-977-9779, and we'll call you when we receive it.</p></details>
+          <details><summary>Can you switch my pet's pills to a flavored liquid or treat?</summary><p>Usually, yes. Ask your veterinarian for a prescription for the form you'd like. Not every medication works in every form, and we'll tell you what's possible.</p></details>
+          <details><summary>Which flavors do you have?</summary><p>For dogs and cats: chicken, beef, tuna, grilled salmon, duck, bacon, liver, peanut butter, catnip and marshmallow. For horses, birds and other exotics, fruit flavors such as apple, banana, raspberry and tutti frutti.</p></details>
+          <details><summary>How fast will my pet's medication be ready?</summary><p>Most compounds are ready the same day or within 24 hours. We confirm timing when we receive the prescription. FIP prescriptions are prioritized.</p></details>
+          <details><summary>Do you ship pet medications?</summary><p>Yes, to addresses in Florida, Maine and Colorado. You can also pick up at our pharmacy in Oviedo.</p></details>
+          <details><summary>Are compounded pet medications FDA-approved?</summary><p>No. Compounded medications are prepared for an individual animal from a veterinary prescription and are not FDA-approved. When an approved product works for your pet, your veterinarian may choose it first.</p></details>
+        </div>
       </div>
     </div>
   </section>
@@ -1741,6 +1810,446 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
 </div>
 
 <div class="page" id="p-med"></div>
+
+<!-- ================= VET CLINICS ================= -->
+<div class="page" id="p-vet-clinics">
+  <section class="hero">
+    <div class="wrap">
+      <div class="lead">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / For veterinary clinics</p>
+        <span class="eyebrow">For veterinarians and clinic teams</span>
+        <h1>A compounding pharmacy your clinic can actually reach.</h1>
+        <p class="lede">When a patient needs a strength that isn't made, won't take the tablet, or needs two drugs in one dose, call us. A pharmacist answers formulation questions directly, most compounds are ready the same day or within 24 hours, and we take care of the client from there.</p>
+        <div class="btns"><a class="btn primary" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Call 407-977-9779</a><a class="btn ghost" href="#vet-lunch">Book a lunch and learn</a></div>
+      </div>
+      <div class="panel deep">
+        <span class="eyebrow">Send a prescription</span>
+        <ul class="ticks">
+          <li><svg><use href="#i-fax"/></svg><div><b>Fax 407-977-0079</b><span>Our fastest route for written prescriptions.</span></div></li>
+          <li><svg><use href="#i-phone"/></svg><div><b>Call 407-977-9779</b><span>Phone it in, or talk through a formulation with a pharmacist first.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b>Include</b><span>Species, weight, drug, strength, dosage form, flavor, directions, quantity, refills, owner name and phone.</span></div></li>
+          <li><svg><use href="#i-mail"/></svg><div><b>One-page reference</b><span>Ask us to email your office our current medication list.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack" style="gap:28px">
+      <div class="head" style="margin:0"><span class="eyebrow">What we do for your practice</span><h2>Fewer callbacks, better compliance.</h2><p class="lede">Your team writes the prescription. We handle the formulation, the client conversation and the refills, and we call you if anything needs your decision.</p></div>
+      <div class="grid g3">
+        <div class="card"><span class="ic g"><svg><use href="#i-person"/></svg></span><h3>Formulation help</h3><p>Not sure which form or flavor will work for a patient? Our pharmacists hold Veterinary Compounding Specialty certification from Pharmacon and will talk it through with your doctors.</p></div>
+        <div class="card"><span class="ic"><svg><use href="#i-clock"/></svg></span><h3>Same day to 24 hours</h3><p>Most compounds are ready the same day or within 24 hours. FIP prescriptions, including GS-441524, go to the front of the line.</p></div>
+        <div class="card"><span class="ic g"><svg><use href="#i-paw"/></svg></span><h3>Every species</h3><p>Dogs and cats, plus exotics, horses and zoo, sanctuary and wildlife patients, with doses calculated for the patient in front of you.</p></div>
+        <div class="card"><span class="ic"><svg><use href="#i-phone"/></svg></span><h3>We call the client</h3><p>We call the owner with the price, explain how to give the medication, and arrange pickup in Oviedo or shipping.</p></div>
+        <div class="card"><span class="ic g"><svg><use href="#i-tag"/></svg></span><h3>Commercial products too</h3><p>We stock or order many commercial veterinary medications, and we'll match a lower cash price.</p></div>
+        <div class="card"><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>Quality you can verify</h3><p>Accredited by The Compliance Team, meeting USP &lt;795&gt; and &lt;797&gt; and USP &lt;800&gt; compliant. <a class="textlink" href="#quality">Our standards <svg><use href="#i-arrow"/></svg></a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface">
+    <div class="wrap article">
+      <h2>When to send a patient to a compounding pharmacy</h2>
+      <p>When an FDA-approved veterinary or human product fits the patient, it's usually the first choice. Compounding helps when it doesn't, for example:</p>
+      <ul>
+        <li><b>The strength isn't made.</b> Small dogs, cats and exotics often need a dose far smaller than any commercial tablet, and splitting tablets into tiny pieces is hard to do accurately.</li>
+        <li><b>The patient won't take it.</b> A flavored liquid, chewable treat, tiny capsule or transdermal gel can turn a fight twice a day into a routine the owner can keep up.</li>
+        <li><b>Two or more drugs in one dose.</b> Fewer things to give means fewer missed doses.</li>
+        <li><b>An ingredient is a problem.</b> For example a dye, a sweetener such as xylitol, or a flavor the patient reacts to.</li>
+        <li><b>The product is discontinued or on backorder.</b> We can often compound it or find it.</li>
+      </ul>
+      <p>Compounded preparations are not FDA-approved, and we follow federal and Florida rules for compounding for animals. Some requests can't be filled, for example when an approved product would work or the patient is a food-producing animal. If that happens we'll tell you why and suggest an option.</p>
+
+      <h2>Forms and flavors</h2>
+      <p>Flavored suspensions, chewable treats, capsules sized for small patients, custom-strength tablets, oral pastes, transdermal gels for the ear and long-acting ear packs. Flavors include chicken, beef, tuna, grilled salmon, duck, bacon, liver, peanut butter, catnip and marshmallow for dogs and cats, plus fruit flavors such as apple, banana, raspberry and tutti frutti for horses, birds and other exotics. Not every drug works in every form, so tell us what you need and we'll tell you what's possible.</p>
+      <div class="btns"><a class="btn primary" href="#medications">Search the medication library <svg><use href="#i-arrow"/></svg></a></div>
+
+      <h2>Refills and follow-up</h2>
+      <p>When a client runs low, we contact your office for refill authorization by fax or phone. If an owner tells us the pet won't take the medication, is vomiting it back up or has side effects, we'll let you know and suggest another form if you want one.</p>
+
+      <h2>Common questions from clinics</h2>
+      <div class="faq">
+        <details><summary>Do you work with specialty and emergency hospitals?</summary><p>Yes. We work with general practices and with specialists in cardiology, dermatology, internal medicine, neurology, oncology and ophthalmology, as well as exotic, equine, zoo and wildlife veterinarians.</p></details>
+        <details><summary>How fast can a client have the medication?</summary><p>Most compounds are ready the same day or within 24 hours. We confirm timing when we receive the prescription. FIP prescriptions are prioritized.</p></details>
+        <details><summary>Where do you ship?</summary><p>Clients can pick up at our pharmacy in Oviedo, or we ship to addresses in Florida, Maine and Colorado.</p></details>
+        <details><summary>Can you send controlled medications?</summary><p>Yes, when the prescription meets DEA and Florida requirements, including your DEA number. Call us if you're not sure what's needed.</p></details>
+        <details><summary>Will you visit our clinic?</summary><p>Yes. Book a lunch and learn and we'll bring lunch, show your team the forms and flavors pets take best, and go over pricing and turnaround for the medications you use most.</p></details>
+      </div>
+      <div class="btns"><a class="btn primary" href="#vet-lunch">Request a lunch and learn <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Talk to a pharmacist</a></div>
+      <p class="note">Compounded medications are not FDA-approved and are not commercially manufactured products. They are prepared from a valid veterinary prescription for an individual patient.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VET CUSHINGS ================= -->
+<div class="page" id="p-vet-cushings">
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="lead" style="max-width:820px">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / Cushing's disease in dogs</p>
+        <span class="eyebrow">Dogs · Endocrine</span>
+        <h1>Cushing's disease in dogs: medication your dog will take, in the dose your vet orders.</h1>
+        <p class="lede">What Cushing's is, how trilostane and other medications are used, why small dogs often need a compounded strength, and what to watch for at home.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap article">
+      <h2>What Cushing's disease is</h2>
+      <p>Cushing's disease (hyperadrenocorticism) happens when a dog's body makes too much cortisol, a stress hormone. It's most common in middle-aged and older dogs. Most cases come from a small growth on the pituitary gland in the brain; some come from a tumor on the adrenal gland. Cats can get it too, but rarely.</p>
+      <p>Common signs include:</p>
+      <ul>
+        <li>Drinking and urinating much more than usual, or accidents in the house</li>
+        <li>A bigger appetite</li>
+        <li>A pot-bellied look</li>
+        <li>Thin skin, hair loss or a coat that doesn't grow back after clipping</li>
+        <li>Heavy panting and less energy</li>
+      </ul>
+      <p>Only your veterinarian can diagnose Cushing's, usually with blood and urine tests and sometimes an ultrasound.</p>
+
+      <h2>Medications veterinarians use</h2>
+      <ul>
+        <li><b>Trilostane</b> is the medication most often prescribed. It lowers how much cortisol the adrenal glands make. An FDA-approved veterinary capsule is available in several strengths.</li>
+        <li><b>Selegiline</b> is sometimes prescribed for pituitary-dependent Cushing's.</li>
+        <li>Other medications may be used alongside, for example for skin infections, blood pressure or urinary problems that often come with Cushing's.</li>
+      </ul>
+
+      <h2>When a compounded version helps</h2>
+      <p>The dose of trilostane depends on your dog's weight and on test results, and it often changes over the first months. A compounding pharmacy can help when:</p>
+      <ul>
+        <li><b>Your dog is small</b> and needs a dose between or below the available capsule strengths.</li>
+        <li><b>Your vet adjusts the dose</b> and you need a strength that isn't made, instead of combining several capsules.</li>
+        <li><b>Your dog won't take capsules</b>, so a flavored liquid in chicken, beef or bacon works better.</li>
+      </ul>
+      <p>We make trilostane as capsules in custom strengths and as a flavored suspension, and selegiline as capsules, from your veterinarian's prescription. Compounded preparations are not FDA-approved; your vet decides whether the approved product or a compounded one is right for your dog.</p>
+
+      <h2>Giving trilostane at home</h2>
+      <ul>
+        <li><b>Give it with food</b>, at the same time each day, unless your vet tells you otherwise.</li>
+        <li><b>Keep every recheck appointment.</b> Your vet will usually test your dog's cortisol a couple of weeks after starting or changing the dose, then regularly after that. The timing of the test relative to the dose matters, so ask your vet when to give the morning dose on test days.</li>
+        <li><b>Don't change the dose or stop on your own.</b></li>
+        <li><b>Wash your hands</b> after handling capsules or liquid. People who are pregnant or trying to become pregnant should wear gloves.</li>
+      </ul>
+      <div class="dcallout"><b>Call your veterinarian right away</b> if your dog is unusually weak or lethargic, stops eating, has vomiting or diarrhea, trembles or collapses. These can be signs that cortisol has dropped too low. Stop the dose and call your vet or an emergency hospital.</div>
+
+      <h2>Getting your dog's prescription filled</h2>
+      <p>Ask your veterinarian to fax the prescription to <span class="nw">407-977-0079</span> or call <span class="nw">407-977-9779</span>. We'll call you with the price, explain how to give it, and you can pick it up in Oviedo or we'll ship to Florida, Maine or Colorado. Most compounds are ready the same day or within 24 hours.</p>
+      <div class="btns"><a class="btn primary" href="#veterinary">Our veterinary pharmacy <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Ask a pharmacist</a></div>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details><summary>Will my dog be on trilostane for life?</summary><p>For pituitary-dependent Cushing's, usually yes. Medication controls the disease rather than curing it. Adrenal tumors are sometimes treated with surgery. Your veterinarian will talk about the options for your dog.</p></details>
+        <details><summary>Can I open the capsule and sprinkle it on food?</summary><p>Ask your veterinarian or pharmacist first. If your dog won't take capsules, a flavored liquid in the exact dose is usually a better option than opening capsules.</p></details>
+        <details><summary>Is compounded trilostane cheaper?</summary><p>It depends on the strength and quantity. Call us with your dog's prescription and we'll give you a price. We'll also match a lower cash price on commercial veterinary products.</p></details>
+      </div>
+      <p class="note">This page is general information and not veterinary advice. Your veterinarian diagnoses Cushing's disease, decides on treatment and the dose, and monitors your dog. Compounded medications are not FDA-approved and are not commercially manufactured products.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VET SEIZURES ================= -->
+<div class="page" id="p-vet-seizures">
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="lead" style="max-width:820px">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / Seizure medication for dogs and cats</p>
+        <span class="eyebrow">Dogs and cats · Neurology</span>
+        <h1>Seizure medication for dogs and cats: doses that never get missed.</h1>
+        <p class="lede">Seizure control depends on giving medication on time, every time, often for life. Here's how the common medications work, how compounding makes them easier to give, and what to do at home.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap article">
+      <h2>Why steady dosing matters</h2>
+      <p>Epilepsy and other seizure disorders are common in dogs and also happen in cats. Seizure medications keep a steady level in the blood. A missed or late dose can let that level drop, and a seizure can follow. That's why a form your pet takes easily, in the exact dose your veterinarian orders, makes such a difference.</p>
+
+      <h2>Medications veterinarians often prescribe</h2>
+      <ul>
+        <li><b>Phenobarbital</b> is a long-standing first choice in dogs and cats. Your vet will check blood levels and liver values regularly.</li>
+        <li><b>Potassium bromide</b> is used in dogs, alone or with phenobarbital. It takes weeks to reach a steady level, and the amount of salt in your dog's diet affects it, so don't change foods or treats without asking your vet. It is not used in cats.</li>
+        <li><b>Levetiracetam</b> is used in dogs and cats, either on its own or as an add-on. The regular form is usually given three times a day; an extended-release form allows twice-a-day dosing.</li>
+        <li><b>Zonisamide</b> is often used as an add-on medication.</li>
+        <li><b>Gabapentin and pregabalin</b> are sometimes added for hard-to-control seizures.</li>
+      </ul>
+
+      <h2>How compounding helps</h2>
+      <ul>
+        <li><b>Exact small doses</b> for cats and small dogs, without cutting tablets into pieces.</li>
+        <li><b>Flavored liquids and chewable treats</b>, for example chicken or tuna phenobarbital or levetiracetam, so doses don't turn into a struggle.</li>
+        <li><b>Capsules</b> for potassium bromide and zonisamide, sized for your pet.</li>
+        <li><b>Transdermal gel</b> applied to the ear for some medications, when your vet thinks it will work for your pet. Not every seizure medication is absorbed well through the skin, so your vet will check blood levels.</li>
+      </ul>
+      <p>We prepare these from your veterinarian's prescription. Compounded preparations are not FDA-approved.</p>
+
+      <h2>At home</h2>
+      <ul>
+        <li><b>Give doses on schedule.</b> Phone alarms help. If you miss a dose, ask your vet what to do instead of doubling the next one.</li>
+        <li><b>Never stop suddenly.</b> Stopping a seizure medication can trigger severe seizures. Your vet will taper the dose if a change is needed.</li>
+        <li><b>Keep a seizure diary</b> with the date, time, how long each seizure lasted and anything unusual beforehand. It helps your vet adjust treatment.</li>
+        <li><b>Refill early.</b> Call us a week before you run out so you're never without medication.</li>
+      </ul>
+      <div class="dcallout"><b>Get emergency care</b> if a seizure lasts longer than five minutes, or if your pet has several seizures close together without fully recovering in between. Ask your veterinarian ahead of time for an emergency plan.</div>
+
+      <h2>Getting your pet's prescription filled</h2>
+      <p>Ask your veterinarian to fax the prescription to <span class="nw">407-977-0079</span> or call <span class="nw">407-977-9779</span>. Controlled medications such as phenobarbital need a prescription that meets DEA and Florida requirements; your vet's office will know what to send. Pick up in Oviedo, or we'll ship to Florida, Maine or Colorado.</p>
+      <div class="btns"><a class="btn primary" href="#veterinary">Our veterinary pharmacy <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Ask a pharmacist</a></div>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details><summary>My dog seems wobbly and sleepy on phenobarbital. Is that normal?</summary><p>Some sleepiness and wobbliness is common in the first couple of weeks and often improves. Tell your veterinarian, especially if it doesn't get better or your dog seems very unsteady.</p></details>
+        <details><summary>Can I switch my pet from tablets to a flavored liquid?</summary><p>Usually, yes, with your veterinarian's prescription. Your vet may want to check a blood level after the switch.</p></details>
+        <details><summary>Can you combine two seizure medications in one dose?</summary><p>Sometimes. Ask your veterinarian to call us and we'll talk about what's possible for your pet.</p></details>
+      </div>
+      <p class="note">This page is general information and not veterinary advice. Your veterinarian decides which medication and dose are right for your pet and monitors treatment. Compounded medications are not FDA-approved and are not commercially manufactured products.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VET HEART ================= -->
+<div class="page" id="p-vet-heart">
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="lead" style="max-width:820px">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / Heart medication for dogs and cats</p>
+        <span class="eyebrow">Dogs and cats · Cardiology</span>
+        <h1>Heart disease in dogs and cats: making several medications easier to give.</h1>
+        <p class="lede">Pets with heart disease often take three or four medications, sometimes for years. Here's what they do, how compounding can simplify them, and what to watch for at home.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap article">
+      <h2>Common heart conditions</h2>
+      <ul>
+        <li><b>In dogs:</b> mitral valve disease, common in small and older dogs, and dilated cardiomyopathy, more common in large breeds.</li>
+        <li><b>In cats:</b> hypertrophic cardiomyopathy (a thickened heart muscle), which often has no signs until it's advanced, and high blood pressure, often linked to kidney or thyroid disease.</li>
+      </ul>
+      <p>Signs can include coughing, faster or harder breathing, tiring easily, fainting and a swollen belly. Cats often hide heart disease, so sudden breathing trouble or back-leg weakness can be the first sign.</p>
+
+      <h2>Medications veterinarians often prescribe</h2>
+      <ul>
+        <li><b>Pimobendan</b> helps the heart pump more strongly.</li>
+        <li><b>Furosemide, torsemide and spironolactone</b> remove extra fluid from the lungs and body.</li>
+        <li><b>Benazepril and enalapril</b> ease the work of the heart and protect the kidneys.</li>
+        <li><b>Atenolol and sotalol</b> slow the heart or steady its rhythm; mexiletine is used for some rhythm problems in dogs.</li>
+        <li><b>Amlodipine and telmisartan</b> lower blood pressure, especially in cats.</li>
+        <li><b>Clopidogrel</b> helps prevent blood clots in cats with heart disease.</li>
+        <li><b>Sildenafil</b> is used for high blood pressure in the lungs (pulmonary hypertension).</li>
+      </ul>
+
+      <h2>How compounding helps</h2>
+      <ul>
+        <li><b>Doses for small patients.</b> Cats and toy breeds often need a fraction of the smallest tablet. We make exact strengths as capsules, chewable treats or flavored liquids.</li>
+        <li><b>Bitter drugs made palatable.</b> Clopidogrel is very bitter and makes many cats drool or foam. A capsule or a tuna or chicken flavor can make it manageable.</li>
+        <li><b>Transdermal gel</b> applied to the ear, for some medications such as amlodipine, when your vet thinks it will work for your pet.</li>
+        <li><b>Fewer doses to juggle.</b> In some cases your vet can order medications combined, so there's less to give.</li>
+      </ul>
+      <p>We prepare these from your veterinarian's prescription. Compounded preparations are not FDA-approved; when an approved product fits your pet, your vet may choose it first.</p>
+
+      <h2>Count breaths while your pet sleeps</h2>
+      <p>Many veterinary cardiologists ask owners to count the sleeping breathing rate at home. While your pet is sound asleep, count breaths for 30 seconds and multiply by two. Write it down. Your veterinarian will tell you the number that should prompt a call, often around 30 to 40 breaths a minute. A rising rate can be an early sign of fluid building up, before other signs appear.</p>
+      <div class="dcallout"><b>Get emergency care</b> if your pet is breathing with an open mouth, struggling to breathe, has blue or pale gums, collapses, or a cat suddenly can't use its back legs.</div>
+
+      <h2>Tips for giving heart medicine</h2>
+      <ul>
+        <li>Give doses at the same times each day, and don't stop any heart medication without asking your vet.</li>
+        <li>Diuretics make pets drink and urinate more. Keep fresh water available and plan for extra trips outside.</li>
+        <li>Ask us to line up refill dates so you can pick up or receive everything at once.</li>
+      </ul>
+
+      <h2>Getting your pet's prescription filled</h2>
+      <p>Ask your veterinarian or cardiologist to fax the prescription to <span class="nw">407-977-0079</span> or call <span class="nw">407-977-9779</span>. We'll call you with the price and explain how to give each medication. Pick up in Oviedo, or we'll ship to Florida, Maine or Colorado.</p>
+      <div class="btns"><a class="btn primary" href="#veterinary">Our veterinary pharmacy <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Ask a pharmacist</a></div>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details><summary>Can pimobendan be made as a liquid?</summary><p>Yes, with your veterinarian's prescription. We make pimobendan as flavored suspensions, capsules and chewable treats in the strength your vet orders.</p></details>
+        <details><summary>Do transdermal heart medications work as well as pills?</summary><p>It depends on the drug and the pet. Some medications are absorbed well through the skin and others aren't. Your veterinarian will decide and may recheck blood pressure or other tests after a switch.</p></details>
+        <details><summary>What if my pet misses a dose?</summary><p>Check the label or call your veterinarian. Don't double the next dose unless your vet tells you to.</p></details>
+      </div>
+      <p class="note">This page is general information and not veterinary advice. Your veterinarian decides which medications and doses are right for your pet and monitors treatment. Compounded medications are not FDA-approved and are not commercially manufactured products.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VET KIDNEY ================= -->
+<div class="page" id="p-vet-kidney">
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="lead" style="max-width:820px">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / Kidney disease in cats</p>
+        <span class="eyebrow">Cats · Kidney</span>
+        <h1>Kidney disease in cats: medications that fit a cat's life.</h1>
+        <p class="lede">Chronic kidney disease is one of the most common conditions in older cats. Treatment often means several medications, and cats are notoriously hard to pill. Here's how compounding helps.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap article">
+      <h2>What chronic kidney disease is</h2>
+      <p>In chronic kidney disease (CKD), the kidneys slowly lose their ability to filter waste and hold on to water. It's common in cats over about 10 years old. Signs include drinking and urinating more, weight loss, a poor appetite, vomiting, a dull coat and bad breath. Your veterinarian diagnoses it with blood and urine tests and may stage it to guide treatment. CKD can't be cured, but many cats live comfortably for years with good care.</p>
+
+      <h2>Medications veterinarians often prescribe</h2>
+      <ul>
+        <li><b>Blood pressure:</b> amlodipine. High blood pressure is common in cats with CKD and can damage the eyes, heart and kidneys.</li>
+        <li><b>Protein loss in the urine:</b> benazepril or telmisartan.</li>
+        <li><b>Phosphorus control:</b> phosphate binders such as aluminum hydroxide, mixed into food.</li>
+        <li><b>Low potassium:</b> potassium gluconate or potassium citrate.</li>
+        <li><b>Appetite, nausea and stomach acid:</b> mirtazapine, maropitant, ondansetron and famotidine.</li>
+        <li><b>Calcitriol</b>, an active form of vitamin D, in very small doses some veterinarians use in CKD.</li>
+      </ul>
+      <p>Many cats also need a kidney diet and fluids given under the skin. Your veterinarian will show you how.</p>
+
+      <h2>How compounding helps</h2>
+      <ul>
+        <li><b>Tiny, exact doses.</b> Cat doses are often a fraction of a human tablet. Calcitriol for cats, for example, is far smaller than any commercial capsule and is usually compounded as a liquid.</li>
+        <li><b>Flavors cats accept</b>, such as tuna, chicken and grilled salmon.</li>
+        <li><b>Transdermal gels</b> applied to the ear, for medications such as amlodipine or mirtazapine, when your vet thinks it will work for your cat.</li>
+        <li><b>Fewer pills.</b> When your vet orders it, some medications can be given in one preparation or in a single small treat.</li>
+      </ul>
+      <p>We prepare these from your veterinarian's prescription. Compounded preparations are not FDA-approved; when an approved product fits your cat, your vet may choose it first.</p>
+
+      <h2>Tips for caring for a cat with CKD</h2>
+      <ul>
+        <li><b>Keep water everywhere.</b> Several bowls or a fountain encourage drinking.</li>
+        <li><b>Weigh your cat</b> every week or two on a baby or kitchen scale and share the numbers with your vet. Slow weight loss is easy to miss.</li>
+        <li><b>Mix phosphate binders into each meal</b>, not separately, so they bind phosphorus in the food.</li>
+        <li><b>Keep rechecks.</b> Blood work and blood pressure checks let your vet adjust treatment as needs change.</li>
+      </ul>
+      <div class="dcallout"><b>Call your veterinarian</b> if your cat stops eating for more than a day, vomits repeatedly, seems weak or hides, or suddenly can't see well. These can be signs that kidney disease or blood pressure needs attention.</div>
+
+      <h2>Getting your cat's prescription filled</h2>
+      <p>Ask your veterinarian to fax the prescription to <span class="nw">407-977-0079</span> or call <span class="nw">407-977-9779</span>. We'll call you with the price and show you how to give each medication. Pick up in Oviedo, or we'll ship to Florida, Maine or Colorado.</p>
+      <div class="btns"><a class="btn primary" href="#veterinary">Our veterinary pharmacy <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#learn-pets">Tips for giving pets medicine</a></div>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details><summary>Can I mix my cat's medications into food?</summary><p>Some, yes, and phosphate binders should be mixed into food. Others work better on an empty stomach or shouldn't be mixed. Ask your veterinarian or pharmacist for each medication.</p></details>
+        <details><summary>My cat also has an overactive thyroid. Does that matter?</summary><p>Yes. Hyperthyroidism and CKD often occur together, and treating one can change the other. Your veterinarian will monitor both. We also compound methimazole as a flavored liquid, treat or ear gel.</p></details>
+        <details><summary>Is transdermal medication as good as pills?</summary><p>It depends on the drug. Some are absorbed well through the skin and others aren't. Your veterinarian will decide and may recheck blood pressure or blood work after a switch.</p></details>
+      </div>
+      <p class="note">This page is general information and not veterinary advice. Your veterinarian diagnoses kidney disease, decides on treatment and doses, and monitors your cat. Compounded medications are not FDA-approved and are not commercially manufactured products.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VET EXOTICS ================= -->
+<div class="page" id="p-vet-exotics">
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="lead" style="max-width:820px">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / Exotics, zoo and wildlife</p>
+        <span class="eyebrow">Exotics · Zoo · Wildlife</span>
+        <h1>Compounding for exotic pets, zoo animals and wildlife.</h1>
+        <p class="lede">Rabbits, birds, reptiles, ferrets, small mammals, and the zoo, sanctuary and rehabilitation patients most pharmacies never see. Tiny or very large doses, unusual flavors, forms that hide in food: this is what compounding is for.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap article">
+      <h2>Why exotic patients need compounding</h2>
+      <p>Very few medications are made for exotic species, so veterinarians often prescribe drugs made for people, dogs or cats. That creates problems a compounding pharmacy can solve:</p>
+      <ul>
+        <li><b>Doses are tiny.</b> A budgie, hamster or sugar glider may need a dose hundreds of times smaller than a commercial tablet. We prepare liquids at a concentration that gives an accurate, measurable dose in a small syringe.</li>
+        <li><b>Or very large.</b> Large zoo animals can need doses no commercial product is made for.</li>
+        <li><b>The patient has to accept it.</b> Fruit flavors such as banana, raspberry, apple and tutti frutti often work for birds, rabbits and small mammals; meat and fish flavors suit ferrets and many carnivores.</li>
+        <li><b>Handling is stressful.</b> For some animals, a dose that can be hidden in a favorite food is safer for everyone than restraint.</li>
+      </ul>
+
+      <h2>Who we work with</h2>
+      <ul>
+        <li><b>Pet owners</b> of rabbits, guinea pigs, chinchillas, rats, hamsters, ferrets, hedgehogs, sugar gliders, birds, reptiles and amphibians, through their exotic animal veterinarian.</li>
+        <li><b>Zoo and sanctuary veterinarians</b> treating mammals, birds and reptiles of every size.</li>
+        <li><b>Wildlife rehabilitation and rescue</b> veterinarians who need practical forms for injured or orphaned animals.</li>
+      </ul>
+
+      <h2>Medications we often prepare for exotics</h2>
+      <p>Common requests include meloxicam for pain, antibiotics such as enrofloxacin and sulfamethoxazole-trimethoprim, antifungals such as itraconazole and terbinafine, gut motility drugs such as cisapride and metoclopramide, and parasite treatments such as ponazuril and praziquantel. Your veterinarian chooses the drug and dose for the species and the individual animal.</p>
+      <div class="btns"><a class="btn primary" href="#medications">Search the medication library <svg><use href="#i-arrow"/></svg></a></div>
+
+      <div class="dcallout"><b>Never give an exotic pet medicine meant for another animal or a person.</b> Some common antibiotics, including amoxicillin and clindamycin given by mouth, can cause severe, sometimes fatal, gut problems in rabbits, guinea pigs and other small herbivores. Always use the exact medication and dose your exotic animal veterinarian prescribes.</div>
+
+      <h2>Tips for giving medicine to exotic pets</h2>
+      <ul>
+        <li><b>Use the syringe we provide</b> and check the dose mark each time. With very small doses, a little extra matters.</li>
+        <li><b>Birds:</b> give liquid slowly into the side of the beak, or on a small piece of favorite food if your vet says that's OK. Don't add medicine to the water bowl unless your vet tells you to, because you can't tell how much was taken.</li>
+        <li><b>Rabbits and small mammals:</b> wrap gently in a towel, place the syringe tip behind the front teeth from the side, and give small amounts at a time.</li>
+        <li><b>Reptiles:</b> keep your pet at the right temperature. Body temperature affects how reptiles absorb and clear medication.</li>
+      </ul>
+
+      <h2>Getting a prescription filled</h2>
+      <p>Ask your veterinarian to fax the prescription to <span class="nw">407-977-0079</span> or call <span class="nw">407-977-9779</span>, including the species and current weight. Zoo, sanctuary and rehabilitation veterinarians are welcome to call first to talk through a formulation with a pharmacist. Pick up in Oviedo, or we'll ship to Florida, Maine or Colorado.</p>
+      <div class="btns"><a class="btn primary" href="#vet-clinics">Information for veterinarians <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Talk to a pharmacist</a></div>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details><summary>Do you compound for birds and reptiles?</summary><p>Yes, from a veterinarian's prescription. Tell us the species and weight and we'll prepare a concentration that's easy to measure.</p></details>
+        <details><summary>Can you make a medication my zoo or sanctuary animal will eat on its own?</summary><p>Often, yes. Depending on the drug, we may be able to make a flavored liquid, powder or treat that can be hidden in food. Have your veterinarian call us to talk about the animal and the medication.</p></details>
+        <details><summary>How long do compounded liquids last?</summary><p>Each preparation has its own beyond-use date on the label, and some need refrigeration. Follow the label, and call us before you run out.</p></details>
+      </div>
+      <p class="note">This page is general information and not veterinary advice. A veterinarian decides which medication and dose are right for each animal. Compounded medications are not FDA-approved and are not commercially manufactured products.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VET HORSES ================= -->
+<div class="page" id="p-vet-horses">
+  <section class="hero">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div class="lead" style="max-width:820px">
+        <p class="crumb"><a href="#veterinary">Veterinary Pharmacy</a> / Horses</p>
+        <span class="eyebrow">Equine</span>
+        <h1>Compounded medication for horses.</h1>
+        <p class="lede">Pastes, flavored powders and liquids in the dose your equine veterinarian orders, for horses that spit out pills, need a strength that isn't made, or need a medication that's hard to find.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap article">
+      <h2>When compounding helps horses</h2>
+      <ul>
+        <li><b>Your horse won't take it.</b> Many horses refuse crushed tablets in feed or sort them out. An apple-flavored paste in a dosing syringe, or a flavored powder for the feed, is often easier.</li>
+        <li><b>The right size dose.</b> Horses need large doses, ponies and miniature horses much smaller ones. We prepare the amount your vet orders in an easy-to-measure form.</li>
+        <li><b>The medication is hard to find.</b> When a product is discontinued or on backorder, we can often compound or source it.</li>
+      </ul>
+
+      <h2>Forms we prepare for horses</h2>
+      <ul>
+        <li><b>Oral pastes</b> in dosing syringes, given into the side of the mouth.</li>
+        <li><b>Flavored powders</b> to mix into a small amount of feed.</li>
+        <li><b>Oral suspensions</b>, measured with an oral syringe.</li>
+        <li><b>Capsules</b> for ponies and miniature horses, where appropriate.</li>
+      </ul>
+
+      <h2>Federal rules for horses</h2>
+      <p>Compounding for horses is more limited than for dogs and cats. Federal law limits compounding when an FDA-approved animal drug would work, and limits it further for any animal that could become food. Some equine requests can't be filled. When that happens, we'll tell your veterinarian why and help look for another option.</p>
+
+      <div class="dcallout"><b>Competing?</b> Many horse shows and racing organizations have medication rules and withdrawal times. Before your horse starts any medication, check the rules for your sport with your veterinarian.</div>
+
+      <h2>Tips for giving medication to horses</h2>
+      <ul>
+        <li><b>Pastes:</b> make sure the mouth is empty of feed, slide the syringe into the corner of the mouth onto the back of the tongue, give the dose, and hold the head up gently for a few seconds.</li>
+        <li><b>Powders:</b> mix into a small amount of a feed your horse likes, so you can see the whole dose eaten.</li>
+        <li><b>Keep it steady:</b> give doses at the same times each day and finish the course your vet prescribes.</li>
+        <li><b>Store safely:</b> keep horse medication away from dogs, cats and children. Some equine medications are dangerous to small animals.</li>
+      </ul>
+
+      <h2>Getting your horse's prescription filled</h2>
+      <p>Ask your equine veterinarian to fax the prescription to <span class="nw">407-977-0079</span> or call <span class="nw">407-977-9779</span>, including the horse's weight and the form you'd like. Pick up in Oviedo, or we'll ship to Florida, Maine or Colorado.</p>
+      <div class="btns"><a class="btn primary" href="#veterinary">Our veterinary pharmacy <svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Ask a pharmacist</a></div>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+        <details><summary>Can you make my horse's medication in a flavor?</summary><p>Often, yes. Apple is popular with horses, and we can discuss other flavors with your veterinarian.</p></details>
+        <details><summary>Do you work with equine veterinarians directly?</summary><p>Yes. Your vet can call to talk through a formulation with a pharmacist before sending the prescription.</p></details>
+        <details><summary>Why can't you compound every medication for my horse?</summary><p>Federal rules for compounding for horses are stricter than for dogs and cats, especially when an approved drug is available or the horse could become food. We follow these rules for every prescription.</p></details>
+      </div>
+      <p class="note">This page is general information and not veterinary advice. Your veterinarian decides which medication and dose are right for your horse. Compounded medications are not FDA-approved and are not commercially manufactured products.</p>
+    </div>
+  </section>
+</div>
 
 <!-- ================= VET LUNCH ================= -->
 <div class="page" id="p-vet-lunch">
@@ -3077,7 +3586,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
           <a href="https://www.instagram.com/pharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-camera"/></svg>Instagram</a>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Pharmacy%20on%20the%20Park%20784%20S%20Central%20Ave%20Oviedo%20FL" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
         </div></div>
-      <div><h4>Services</h4><ul><li><a href="#retail">Retail pharmacy</a></li><li><a href="#discount">$9 for 90 days</a></li><li><a href="#supplements">Supplements</a></li><li><a href="#compounding">Human compounding</a></li><li><a href="#hormone-therapy">Hormone therapy</a></li><li><a href="#ldn">Low-dose naltrexone (LDN)</a></li><li><a href="#mcas">Mast cell activation (MCAS)</a></li><li><a href="#veterinary">Veterinary pharmacy</a></li><li><a href="#fip">FIP medication</a></li><li><a href="#vet-lunch">Lunch and learn for vet teams</a></li><li><a href="#medications">Medication library</a></li><li><a href="#prescribers">For prescribers</a></li><li><a href="#about">About us</a></li><li><a href="#quality">Quality and sourcing</a></li><li><a href="#learn">Health articles</a></li><li><a href="#areas">Areas we serve</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#retail">Retail pharmacy</a></li><li><a href="#discount">$9 for 90 days</a></li><li><a href="#supplements">Supplements</a></li><li><a href="#compounding">Human compounding</a></li><li><a href="#hormone-therapy">Hormone therapy</a></li><li><a href="#ldn">Low-dose naltrexone (LDN)</a></li><li><a href="#mcas">Mast cell activation (MCAS)</a></li><li><a href="#veterinary">Veterinary pharmacy</a></li><li><a href="#fip">FIP medication</a></li><li><a href="#vet-clinics">For veterinary clinics</a></li><li><a href="#vet-lunch">Lunch and learn for vet teams</a></li><li><a href="#medications">Medication library</a></li><li><a href="#prescribers">For prescribers</a></li><li><a href="#about">About us</a></li><li><a href="#quality">Quality and sourcing</a></li><li><a href="#learn">Health articles</a></li><li><a href="#areas">Areas we serve</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>FAQ</h4>
         <div class="faq">
           <details><summary>Do you take my insurance?</summary><p>We accept most prescription insurance plans. Call us to check your plan.</p></details>
@@ -3142,9 +3651,9 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
 
   document.querySelectorAll('[data-map]').forEach(function(el){ el.appendChild(document.getElementById('mapTpl').content.cloneNode(true)); });
 
-  var routes = {home:'home',retail:'retail',supplements:'supplements',discount:'discount',insurance:'insurance',service:'service',otc:'otc',mcas:'mcas','vet-lunch':'vet-lunch',compounding:'compounding','hormone-therapy':'hormone-therapy',veterinary:'veterinary',fip:'fip',medications:'medications',ldn:'ldn',prescribers:'prescribers',about:'about',quality:'quality',choose:'choose',contact:'contact',privacy:'privacy','areas':'areas','area-orlando':'area-orlando','area-east-orlando':'area-east-orlando','area-seminole':'area-seminole','area-florida':'area-florida','learn':'learn','learn-ldn':'learn-ldn','learn-pets':'learn-pets','learn-hormones':'learn-hormones','learn-switch':'learn-switch',send:'contact','about-quality':'about'};
+  var routes = {home:'home',retail:'retail',supplements:'supplements',discount:'discount',insurance:'insurance',service:'service',otc:'otc',mcas:'mcas','vet-lunch':'vet-lunch','vet-clinics':'vet-clinics','vet-cushings':'vet-cushings','vet-seizures':'vet-seizures','vet-heart':'vet-heart','vet-kidney':'vet-kidney','vet-exotics':'vet-exotics','vet-horses':'vet-horses',compounding:'compounding','hormone-therapy':'hormone-therapy',veterinary:'veterinary',fip:'fip',medications:'medications',ldn:'ldn',prescribers:'prescribers',about:'about',quality:'quality',choose:'choose',contact:'contact',privacy:'privacy','areas':'areas','area-orlando':'area-orlando','area-east-orlando':'area-east-orlando','area-seminole':'area-seminole','area-florida':'area-florida','learn':'learn','learn-ldn':'learn-ldn','learn-pets':'learn-pets','learn-hormones':'learn-hormones','learn-switch':'learn-switch',send:'contact','about-quality':'about'};
   var anchors = {send:'send-sec','about-quality':'about-quality-sec'};
-  var parent = {med:'medications',ldn:'compounding',supplements:'retail',discount:'retail',insurance:'retail',service:'retail',otc:'retail',mcas:'compounding','vet-lunch':'veterinary','hormone-therapy':'compounding',fip:'veterinary',quality:'about',choose:'about','areas':'about','area-orlando':'about','area-east-orlando':'about','area-seminole':'about','area-florida':'about','learn':'about','learn-ldn':'about','learn-pets':'about','learn-hormones':'about','learn-switch':'about'};
+  var parent = {med:'medications',ldn:'compounding',supplements:'retail',discount:'retail',insurance:'retail',service:'retail',otc:'retail',mcas:'compounding','vet-lunch':'veterinary','vet-clinics':'veterinary','vet-cushings':'veterinary','vet-seizures':'veterinary','vet-heart':'veterinary','vet-kidney':'veterinary','vet-exotics':'veterinary','vet-horses':'veterinary','hormone-therapy':'compounding',fip:'veterinary',quality:'about',choose:'about','areas':'about','area-orlando':'about','area-east-orlando':'about','area-seminole':'about','area-florida':'about','learn':'about','learn-ldn':'about','learn-pets':'about','learn-hormones':'about','learn-switch':'about'};
   var nav = document.getElementById('mainNav'), btn = document.getElementById('menuBtn');
   function show(){
     var h = (location.hash||'#home').slice(1); var pg = routes[h] || 'home';
