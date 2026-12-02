@@ -66,7 +66,7 @@ META={
 "learn-pets":("How to Give a Cat or Dog Liquid Medicine: Pharmacist Tips","Step-by-step oral syringe technique, pill tips, transdermal ear gels and flavors that help when your pet refuses medicine, from a veterinary compounding pharmacy."),
 "learn-hormones":("Compounded Bioidentical Hormone Therapy: The Basics","What bioidentical hormones are, when compounding makes sense, creams vs. capsules vs. troches, and how to use hormone creams safely at home."),
 "learn-switch":("How to Switch Pharmacies in One Phone Call | Oviedo, FL","What to have ready, what your new pharmacy handles for you, and how to save with $9 for a 90-day supply. Transfer to Pharmacy on the Park in Oviedo."),
-'ldn':("Compounded Low-Dose Naltrexone (LDN) Tablets $60 for 90 | Florida","Compounded low-dose naltrexone (LDN) 1 mg, 1.5 mg, 3 mg and 4.5 mg tablets: $60 for 90 tablets. Compounded in Oviedo near Orlando. Transfers welcome; shipping to Florida, Maine and Colorado. Call 407-977-9779."),
+'ldn':("LDN Compounding Pharmacy | Low-Dose Naltrexone $60 for 90","Accredited low-dose naltrexone (LDN) compounding pharmacy in Oviedo near Orlando. 1, 1.5, 3 and 4.5 mg tablets $60 for 90. Ships FL, ME and CO."),
 'medications':("Compounded Medication Library | Pharmacy on the Park","Search 230+ medications we compound for people and pets in Oviedo, FL: dosage forms, flavors, common uses, side effects and research links."),
 'home':("Pharmacy on the Park | Compounding Pharmacy in Oviedo, FL","Family-owned compounding pharmacy in Oviedo, FL. Compounded LDN 1, 1.5, 3 and 4.5 mg tablets $60 for 90. Hormone therapy, pet medications and FIP treatment. Accredited. Call 407-977-9779."),
 'retail':("Retail Pharmacy in Oviedo, FL | Transfers & Refills","Switch to Pharmacy on the Park in Oviedo, FL. We handle prescription transfers and refills, accept most insurance plans, and a real person answers the phone."),
@@ -293,5 +293,5 @@ os.makedirs('_site/downloads',exist_ok=True); shutil.copy('src/downloads/hrt-ord
 # GitHub Pages shows /404.html for any missing page
 shutil.move('_site/404/index.html','_site/404.html'); os.rmdir('_site/404')
 open('_site/robots.txt','w').write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
-open('_site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}{u}</loc><lastmod>2026-11-16</lastmod><priority>{"1.0" if u in ("/","/low-dose-naltrexone/") else ("0.6" if u.count("/")>2 and u.startswith("/medications/") else "0.8")}</priority></url>\n' for u in [v for k,v in URL.items() if k!='notfound']+MEDURLS)+'</urlset>\n')
+open('_site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}{u}</loc><lastmod>{"2026-12-02" if u=="/low-dose-naltrexone/" else "2026-11-16"}</lastmod><priority>{"1.0" if u in ("/","/low-dose-naltrexone/") else ("0.6" if u.count("/")>2 and u.startswith("/medications/") else "0.8")}</priority></url>\n' for u in [v for k,v in URL.items() if k!='notfound']+MEDURLS)+'</urlset>\n')
 print('built')
