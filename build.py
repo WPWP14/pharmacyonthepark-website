@@ -295,6 +295,12 @@ for old_id,new_id in {'scream-cream':'topical-sildenafil-cream-for-women'}.items
   os.makedirs('_site/medications/'+old_id,exist_ok=True)
   nu='/medications/'+new_id+'/'
   open('_site/medications/'+old_id+'/index.html','w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{DOMAIN}{nu}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={nu}"></head><body><p>This page moved to <a href="{nu}">{nu}</a>.</p></body></html>\n')
+# Parent folders of the browse pages have no page of their own; Google tried /medications/category/ (Search Console 404,
+# 12/3/26). Send them to the medication library, which links every category and form.
+for old in ('/medications/category/','/medications/form/'):
+  os.makedirs('_site'+old,exist_ok=True); nu='/medications/'
+  if not os.path.exists('_site'+old+'index.html'):
+    open('_site'+old+'index.html','w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{DOMAIN}{nu}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={nu}"></head><body><p>This page moved to <a href="{nu}">{nu}</a>.</p></body></html>\n')
 shutil.copytree('src/logos','_site/logos'); shutil.copytree('src/forms','_site/forms'); shutil.copytree('src/photos','_site/photos')
 os.makedirs('_site/media',exist_ok=True); open('_site/media/README.txt','w').write('Retail page background video: save a short, silent, looping clip of your nonsterile compounding lab here as compounding-nonsterile.mp4 (MP4/H.264, 10-30 seconds, under 10 MB, 1920x1080). It plays softly behind the Retail Pharmacy banner. Until the file is here, the banner shows without video.\n')
 os.makedirs('_site/downloads',exist_ok=True); shutil.copy('src/downloads/hrt-order-form.pdf','_site/downloads/hrt-order-form.pdf')
