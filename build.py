@@ -124,8 +124,11 @@ faq=[{"@type":"Question","name":unhtml(q),"acceptedAnswer":{"@type":"Answer","te
 esc=lambda x:x.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
 # Shipping and return details for Product offers (Google merchant listings). Keep in line with the
 # /shipping-policy/ and /returns-and-refunds/ pages: we ship only to FL, ME and CO; compounds are ready
-# the same day to 24 hours; dispensed prescriptions can't be returned (Florida law).
-LD_SHIPPING={"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":["FL","ME","CO"]},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"}}}
+# the same day to 24 hours; standard shipping $10, next day in Florida; dispensed prescriptions can't be returned (Florida law).
+_rate={"@type":"MonetaryAmount","value":"10.00","currency":"USD"}  # standard shipping, non-refrigerated items (owner, 12/3/26)
+_handling={"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"}
+LD_SHIPPING=[{"@type":"OfferShippingDetails","shippingRate":_rate,"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":"FL"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":_handling,"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":1,"unitCode":"DAY"}}},
+  {"@type":"OfferShippingDetails","shippingRate":_rate,"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":["ME","CO"]}}]  # transit time to ME/CO not confirmed yet
 LD_RETURNS={"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted","merchantReturnLink":DOMAIN+"/returns-and-refunds/"}
 for key,html in pages.items():
   title,desc=META[key]; url=DOMAIN+URL[key]; ld=[business]
