@@ -122,12 +122,17 @@ def fix_links(h):
 def unhtml(x): return re.sub('<.*?>','',x).replace('&lt;','<').replace('&gt;','>').replace('&amp;','&')
 faq=[{"@type":"Question","name":unhtml(q),"acceptedAnswer":{"@type":"Answer","text":unhtml(a)}} for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',pages['home'])]
 esc=lambda x:x.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+# Shipping and return details for Product offers (Google merchant listings). Keep in line with the
+# /shipping-policy/ and /returns-and-refunds/ pages: we ship only to FL, ME and CO; compounds are ready
+# the same day to 24 hours; dispensed prescriptions can't be returned (Florida law).
+LD_SHIPPING={"@type":"OfferShippingDetails","shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":["FL","ME","CO"]},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"}}}
+LD_RETURNS={"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted","merchantReturnLink":DOMAIN+"/returns-and-refunds/"}
 for key,html in pages.items():
   title,desc=META[key]; url=DOMAIN+URL[key]; ld=[business]
   robots='noindex' if key=='notfound' else 'index,follow'
   if key=='ldn':
     for st in ('1 mg','1.5 mg','3 mg','4.5 mg'):
-      ld.append({"@context":"https://schema.org","@type":"Product","name":"Low-Dose Naltrexone (LDN) "+st+" Tablets, 90 count","description":"Compounded low-dose naltrexone "+st+" tablets prepared from a prescription at Pharmacy on the Park in Oviedo, Florida.","image":DOMAIN+"/forms/tablet.svg","brand":{"@type":"Organization","name":"Pharmacy on the Park"},"offers":{"@type":"Offer","price":"60.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":DOMAIN+"/low-dose-naltrexone/","seller":{"@id":DOMAIN+"/#pharmacy"},"eligibleRegion":[{"@type":"State","name":"Florida"},{"@type":"State","name":"Maine"},{"@type":"State","name":"Colorado"}]}})
+      ld.append({"@context":"https://schema.org","@type":"Product","name":"Low-Dose Naltrexone (LDN) "+st+" Tablets, 90 count","description":"Compounded low-dose naltrexone "+st+" tablets prepared from a prescription at Pharmacy on the Park in Oviedo, Florida.","image":DOMAIN+"/forms/tablet.svg","brand":{"@type":"Brand","name":"Pharmacy on the Park"},"offers":{"@type":"Offer","price":"60.00","priceCurrency":"USD","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","url":DOMAIN+"/low-dose-naltrexone/","seller":{"@id":DOMAIN+"/#pharmacy"},"shippingDetails":LD_SHIPPING,"hasMerchantReturnPolicy":LD_RETURNS,"eligibleRegion":[{"@type":"State","name":"Florida"},{"@type":"State","name":"Maine"},{"@type":"State","name":"Colorado"}]}})
     ld.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":unhtml(q),"acceptedAnswer":{"@type":"Answer","text":unhtml(a)}} for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',html)]})
   if key.startswith('learn-'):
     h1=unhtml(re.search(r'<h1>(.*?)</h1>',html,re.S).group(1)).strip()
@@ -290,8 +295,17 @@ for old_id,new_id in {'scream-cream':'topical-sildenafil-cream-for-women'}.items
 shutil.copytree('src/logos','_site/logos'); shutil.copytree('src/forms','_site/forms'); shutil.copytree('src/photos','_site/photos')
 os.makedirs('_site/media',exist_ok=True); open('_site/media/README.txt','w').write('Retail page background video: save a short, silent, looping clip of your nonsterile compounding lab here as compounding-nonsterile.mp4 (MP4/H.264, 10-30 seconds, under 10 MB, 1920x1080). It plays softly behind the Retail Pharmacy banner. Until the file is here, the banner shows without video.\n')
 os.makedirs('_site/downloads',exist_ok=True); shutil.copy('src/downloads/hrt-order-form.pdf','_site/downloads/hrt-order-form.pdf')
-# GitHub Pages shows /404.html for any missing page
+# Retail banner video: copy it if provided; otherwise drop the <video> so browsers and Google don't request a missing file
+if os.path.isfile('src/media/compounding-nonsterile.mp4'): shutil.copy('src/media/compounding-nonsterile.mp4','_site/media/compounding-nonsterile.mp4')
+else:
+  _rp='_site/retail-pharmacy/index.html'; _t=open(_rp).read(); open(_rp,'w').write(re.sub(r'<video class="herovid".*?</video>','',_t,flags=re.S))
+# GitHub Pages shows /404.html for any missing page. It is served at whatever URL was missing, so it must not
+# point search engines at /404/ (which doesn't exist) through a canonical link, og:url or breadcrumb.
 shutil.move('_site/404/index.html','_site/404.html'); os.rmdir('_site/404')
+_t=open('_site/404.html').read()
+_t=re.sub(r'<link rel="canonical"[^>]*>\n?','',_t); _t=re.sub(r'<meta property="og:url"[^>]*>\n?','',_t)
+_t=re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "BreadcrumbList".*?</script>','',_t,flags=re.S)
+open('_site/404.html','w').write(_t)
 open('_site/robots.txt','w').write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 open('_site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{DOMAIN}{u}</loc><lastmod>{"2026-12-02" if u=="/low-dose-naltrexone/" else "2026-11-16"}</lastmod><priority>{"1.0" if u in ("/","/low-dose-naltrexone/") else ("0.6" if u.count("/")>2 and u.startswith("/medications/") else "0.8")}</priority></url>\n' for u in [v for k,v in URL.items() if k!='notfound']+MEDURLS)+'</urlset>\n')
 print('built')
