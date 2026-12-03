@@ -228,6 +228,10 @@ ul.plain{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 /* reviews */
 .review{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .review .score{font:900 clamp(2.4rem,5vw,3.4rem)/1 var(--display);color:var(--park-blue);font-variant-numeric:tabular-nums}
+.gscore{display:flex;align-items:center;gap:12px;margin:2px 0}
+.gscore .stars{display:inline-flex;gap:2px;color:#e8a317}
+.gscore .stars svg{width:22px;height:22px}
+.gnote{font-size:.9rem;color:var(--muted)}
 
 /* meds */
 details.meds{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);overflow:hidden}
@@ -794,6 +798,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-thumb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18 21H7"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-starfill" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 2h6M10 2v6.5L4.4 18.3A2.4 2.4 0 0 0 6.5 22h11a2.4 2.4 0 0 0 2.1-3.7L14 8.5V2M7 15h10"/></symbol>
   <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m8.5 13.8-1.5 8 5-3 5 3-1.5-8"/></symbol>
@@ -1031,7 +1036,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
         <div class="panel blue">
           <div class="review">
             <div class="stack" style="gap:6px;flex:1 1 220px"><span class="badge b">What neighbors say</span><p style="color:var(--ink)"><b>Recommended by 100% of reviewers</b> on our Facebook page.</p></div>
-            <div class="btns"><a class="btn ghost sm" href="https://www.facebook.com/oviedopharmacyonthepark/reviews" target="_blank" rel="noopener">Facebook reviews</a><a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&amp;query=Pharmacy%20on%20the%20Park%20784%20S%20Central%20Ave%20Oviedo%20FL" target="_blank" rel="noopener">Google reviews</a></div>
+            <div class="btns"><a class="btn ghost sm" href="https://www.facebook.com/oviedopharmacyonthepark/reviews" target="_blank" rel="noopener">Facebook reviews</a><a class="btn ghost sm" href="https://www.google.com/maps?cid=4660820730673821050" target="_blank" rel="noopener">Google reviews</a></div>
           </div>
         </div>
       </div>
@@ -1050,7 +1055,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
       <div class="social">
           <a href="https://www.facebook.com/oviedopharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-thumb"/></svg>Facebook</a>
           <a href="https://www.instagram.com/pharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-camera"/></svg>Instagram</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pharmacy%20on%20the%20Park%20784%20S%20Central%20Ave%20Oviedo%20FL" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
+          <a href="https://www.google.com/maps?cid=4660820730673821050" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
         </div>
     </div>
   </section>
@@ -2491,6 +2496,20 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
     </div>
   </section>
 
+  <section class="band" id="about-reviews">
+    <div class="wrap">
+      <div class="panel blue"><div class="review">
+        <div class="stack" style="gap:6px;flex:1 1 260px">
+          <span class="eyebrow">Patient reviews</span>
+          <p class="gscore"><span class="score">4.9</span><span class="stars" role="img" aria-label="4.9 out of 5 stars"><svg><use href="#i-starfill"/></svg><svg><use href="#i-starfill"/></svg><svg><use href="#i-starfill"/></svg><svg><use href="#i-starfill"/></svg><svg><use href="#i-starfill"/></svg></span></p>
+          <p style="color:var(--ink)">Rated <b>4.9 out of 5 from 130 reviews</b> on Google.</p>
+          <p class="gnote">As of December 2026. Thank you to everyone who has taken the time to tell others about us.</p>
+        </div>
+        <div class="btns"><a class="btn ghost sm" href="https://www.google.com/maps?cid=4660820730673821050" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Read our Google reviews</a><a class="btn ghost sm" href="https://search.google.com/local/writereview?placeid=ChIJ2792PQpp54gRevWWrcKPrkA" target="_blank" rel="noopener">Leave a review</a></div>
+      </div></div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap stack" style="gap:28px">
       <div class="head" style="margin:0"><span class="eyebrow">In the community</span><h2>Showing up for our neighbors.</h2><p class="lede">Being a hometown pharmacy means more than filling prescriptions. We've taken part in Spark STEM Fest at the Orlando Science Center and in Girl Scouts events, and we support local cheer and dance groups and local sports teams.</p></div>
@@ -2503,7 +2522,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
       <div class="social">
           <a href="https://www.facebook.com/oviedopharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-thumb"/></svg>Facebook</a>
           <a href="https://www.instagram.com/pharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-camera"/></svg>Instagram</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pharmacy%20on%20the%20Park%20784%20S%20Central%20Ave%20Oviedo%20FL" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
+          <a href="https://www.google.com/maps?cid=4660820730673821050" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
         </div>
     </div>
   </section>
@@ -2737,7 +2756,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
         <div class="social">
           <a href="https://www.facebook.com/oviedopharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-thumb"/></svg>Facebook</a>
           <a href="https://www.instagram.com/pharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-camera"/></svg>Instagram</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pharmacy%20on%20the%20Park%20784%20S%20Central%20Ave%20Oviedo%20FL" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
+          <a href="https://www.google.com/maps?cid=4660820730673821050" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
         </div>
       </div>
     </div>
@@ -3604,7 +3623,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
       <div><h4>Hours</h4><p>Mon–Fri 9 a.m.–6 p.m.<br>Sat 9 a.m.–noon<br>Sun closed</p><h4 style="margin-top:20px">Follow and review</h4><div class="social">
           <a href="https://www.facebook.com/oviedopharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-thumb"/></svg>Facebook</a>
           <a href="https://www.instagram.com/pharmacyonthepark/" target="_blank" rel="noopener"><svg><use href="#i-camera"/></svg>Instagram</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Pharmacy%20on%20the%20Park%20784%20S%20Central%20Ave%20Oviedo%20FL" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
+          <a href="https://www.google.com/maps?cid=4660820730673821050" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg>Google reviews</a>
         </div></div>
       <div><h4>Services</h4><ul><li><a href="#retail">Retail pharmacy</a></li><li><a href="#discount">$9 for 90 days</a></li><li><a href="#supplements">Supplements</a></li><li><a href="#compounding">Human compounding</a></li><li><a href="#hormone-therapy">Hormone therapy</a></li><li><a href="#ldn">Low-dose naltrexone (LDN)</a></li><li><a href="#mcas">Mast cell activation (MCAS)</a></li><li><a href="#veterinary">Veterinary pharmacy</a></li><li><a href="#fip">FIP medication</a></li><li><a href="#vet-clinics">For veterinary clinics</a></li><li><a href="#vet-lunch">Lunch and learn for vet teams</a></li><li><a href="#medications">Medication library</a></li><li><a href="#prescribers">For prescribers</a></li><li><a href="#about">About us</a></li><li><a href="#quality">Quality and sourcing</a></li><li><a href="#learn">Health articles</a></li><li><a href="#areas">Areas we serve</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>FAQ</h4>
@@ -3645,7 +3664,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
     else if(/^mailto:/i.test(h)) ev('email_click',p);
     else if(/#send(-sec)?$/.test(h)) ev('send_rx_click',p);
     else if(/google\.[a-z.]+\/maps\/dir/i.test(h)) ev('directions_click',p);
-    else if(/google\.[a-z.]+\/maps\/search|facebook\.com\/[^?#]*reviews/i.test(h)) ev('reviews_click',p);
+    else if(/google\.[a-z.]+\/maps(\/search|\?cid=)|search\.google\.com\/local\/writereview|facebook\.com\/[^?#]*reviews/i.test(h)) ev('reviews_click',p);
     else if(/mobilescripts|apps\.apple\.com|play\.google\.com/i.test(h)) ev('refill_click',p);
     else if(/facebook\.com|instagram\.com/i.test(h)) ev('social_click',p);
     else if(/\.pdf(\?|#|$)/i.test(h)) ev('file_download_click',p);
