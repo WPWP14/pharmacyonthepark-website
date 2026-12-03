@@ -3810,7 +3810,8 @@
   "combos": [
    "Nystatin",
    "Hydrocortisone",
-   "Mupirocin"
+   "Mupirocin",
+   "Zinc oxide"
   ],
   "n": 80,
   "how": "Binds bile acids, which can irritate skin in diaper and perianal areas.",
@@ -11671,7 +11672,8 @@
    "Triamcinolone",
    "Ear packs (veterinary)",
    "Ketoconazole",
-   "Itraconazole"
+   "Itraconazole",
+   "Rifampin"
   ],
   "n": 219,
   "how": "Blocks an enzyme bacteria need to make proteins.",
@@ -12039,7 +12041,8 @@
    "Caffeine",
    "Azelaic acid",
    "Kojic acid",
-   "Vitamin C"
+   "Vitamin C",
+   "Dapsone"
   ],
   "n": 207,
   "how": "A form of vitamin B3 that strengthens the skin barrier and evens tone.",
@@ -12385,7 +12388,8 @@
    "Cholestyramine",
    "Hydrocortisone",
    "Estradiol",
-   "Hyaluronic acid"
+   "Hyaluronic acid",
+   "Zinc oxide"
   ],
   "n": 162,
   "how": "Binds to the yeast cell wall and makes it leak, killing the yeast.",
@@ -18052,6 +18056,358 @@
    "Wobbliness",
    "Dizziness",
    "Nausea"
+  ]
+ },
+ {
+  "id": "allopurinol",
+  "name": "Allopurinol",
+  "cat": "URO",
+  "catName": "Kidney and urinary",
+  "aud": [
+   "people",
+   "pets"
+  ],
+  "uses": "Gout, high uric acid and some kinds of kidney and bladder stones; in dogs, urate stones and leishmaniasis as the veterinarian directs.",
+  "side": "Rash, upset stomach, diarrhea.",
+  "forms": [
+   "Oral liquid"
+  ],
+  "flavors": [],
+  "combos": [],
+  "n": 253,
+  "how": "Blocks xanthine oxidase, the enzyme the body uses to make uric acid, so less uric acid builds up.",
+  "avoid": "Anyone who has had a rash or allergic reaction to allopurinol. Use extra care with kidney disease, and with azathioprine or mercaptopurine.",
+  "flavorMore": [],
+  "drugClass": "Xanthine oxidase inhibitor",
+  "aka": [
+   "Zyloprim",
+   "Aloprim"
+  ],
+  "about": "Allopurinol has been used since the 1960s to lower uric acid. It is a standard long-term medicine for gout and for some kidney stones, and it is also used before certain cancer treatments to protect the kidneys. Veterinarians use it for dogs with urate bladder stones and as part of treatment for leishmaniasis. A compounded oral liquid makes small or exact doses easier for children, people who can't swallow tablets and pets.",
+  "conditions": [
+   "Gout (long-term prevention)",
+   "High uric acid",
+   "Uric acid and calcium oxalate kidney stones",
+   "Prevention of high uric acid during some cancer treatments",
+   "Urate bladder stones in dogs",
+   "Leishmaniasis in dogs (with other medicines)"
+  ],
+  "serious": "Stop it and get medical or veterinary help right away for any skin rash, blistering or peeling skin, sores in the mouth, fever with swollen glands, yellowing of the skin or eyes, or much less urine than usual. A rash can be the first sign of a rare but serious reaction.",
+  "interactions": "Allopurinol can greatly raise levels of azathioprine and mercaptopurine, and it can interact with warfarin, some diuretics, ampicillin or amoxicillin (more rashes) and ACE inhibitors. Give your prescriber, or your pet's veterinarian, a full list of medicines and supplements.",
+  "pregnancy": "Talk to your prescriber if you are pregnant, planning pregnancy or breastfeeding before using allopurinol.",
+  "petNotes": "Dogs on allopurinol usually need a low-purine diet, because high-purine food can lead to xanthine stones. Your veterinarian will tell you which food to use and may recheck urine or X-rays over time.",
+  "tips": [
+   "Shake the liquid well and measure each dose with the syringe or cup provided.",
+   "Drink plenty of fluids during the day unless your prescriber tells you otherwise.",
+   "Gout flares can happen in the first months; keep taking it unless your prescriber says to stop.",
+   "If you miss a dose, take it when you remember unless it is almost time for the next one; don't double up."
+  ],
+  "monitoring": "Your prescriber or veterinarian may check uric acid, kidney and liver blood tests, and urine from time to time.",
+  "faqs": [
+   [
+    "Why do I still get gout attacks after starting allopurinol?",
+    "Lowering uric acid can stir up flares at first. Your prescriber may give another medicine to prevent flares for the first few months."
+   ],
+   [
+    "Why would allopurinol be made as a liquid?",
+    "A compounded liquid allows small, exact doses for children, people who have trouble swallowing tablets and pets."
+   ]
+  ],
+  "sideList": [
+   "Rash",
+   "Upset stomach",
+   "Diarrhea",
+   "Drowsiness",
+   "Gout flare when starting"
+  ]
+ },
+ {
+  "id": "atovaquone-proguanil",
+  "name": "Atovaquone and proguanil",
+  "cat": "ABX",
+  "catName": "Infections and parasites",
+  "aud": [
+   "people"
+  ],
+  "uses": "Prevention and treatment of malaria.",
+  "side": "Stomach pain, nausea, vomiting, headache.",
+  "forms": [
+   "Oral liquid"
+  ],
+  "flavors": [
+   "Cherry"
+  ],
+  "combos": [],
+  "n": 254,
+  "how": "Two antimalarial medicines that block the malaria parasite's energy production and its ability to make DNA.",
+  "avoid": "People with severe kidney disease when used for prevention, and anyone allergic to either ingredient.",
+  "flavorMore": [],
+  "drugClass": "Antimalarial combination",
+  "aka": [
+   "Malarone",
+   "Atovaquone/proguanil"
+  ],
+  "about": "Atovaquone and proguanil is a combination antimalarial used since 2000 to prevent malaria in travelers and to treat some malaria infections. It is usually started a day or two before travel and continued for a short time after leaving the area. Commercial tablets come in adult and pediatric strengths; a compounded flavored liquid can help young children or people who can't swallow tablets get an accurate dose.",
+  "conditions": [
+   "Malaria prevention for travel",
+   "Treatment of uncomplicated malaria"
+  ],
+  "serious": "Get medical help right away for a fever or flu-like illness during or after travel to a malaria area, a severe rash, yellowing of the skin or eyes, or vomiting that keeps you from keeping doses down.",
+  "interactions": "Rifampin, rifabutin, metoclopramide and tetracycline can lower atovaquone levels, and proguanil can add to the effect of warfarin. Give your prescriber a full list of medicines and supplements.",
+  "pregnancy": "Talk to your prescriber if you are pregnant, planning pregnancy or breastfeeding; malaria is dangerous in pregnancy, and your prescriber will weigh which medicine is best.",
+  "tips": [
+   "Take each dose with food or a milky drink at the same time each day.",
+   "If vomiting happens within an hour of a dose, call your prescriber or pharmacist about repeating it.",
+   "Keep taking it for as long as directed after you leave the malaria area.",
+   "Use insect repellent and bed nets too; no medicine prevents every case."
+  ],
+  "monitoring": "Your prescriber will tell you when to start and stop, and what to do if you get a fever after travel.",
+  "faqs": [
+   [
+    "When do I start atovaquone and proguanil before a trip?",
+    "It is usually started one to two days before entering a malaria area and continued for a short time after leaving, but follow your prescriber's directions."
+   ],
+   [
+    "Why is it made as a liquid?",
+    "A compounded liquid can make exact, weight-based doses easier to give to young children."
+   ]
+  ],
+  "sideList": [
+   "Stomach pain",
+   "Nausea",
+   "Vomiting",
+   "Headache",
+   "Diarrhea",
+   "Mouth sores"
+  ]
+ },
+ {
+  "id": "dapsone",
+  "name": "Dapsone",
+  "cat": "SKIN",
+  "catName": "Skin and hair",
+  "aud": [
+   "people"
+  ],
+  "uses": "Acne and some inflammatory skin conditions, in topical form.",
+  "side": "Dryness, redness, oiliness or peeling where applied.",
+  "forms": [
+   "Cream"
+  ],
+  "flavors": [],
+  "combos": [
+   "Niacinamide"
+  ],
+  "n": 255,
+  "how": "Calms inflammation in the skin and has some antibacterial action against acne bacteria.",
+  "avoid": "Anyone allergic to dapsone or sulfa-type medicines. Ask first if you have G6PD deficiency.",
+  "flavorMore": [],
+  "drugClass": "Sulfone (topical anti-inflammatory and antibacterial)",
+  "aka": [
+   "Aczone"
+  ],
+  "about": "Dapsone has been used by mouth for decades for leprosy and certain skin diseases. A topical gel was approved for acne in 2005, and very little of it is absorbed through the skin. Prescribers may ask for dapsone compounded into a cream, sometimes with niacinamide, for acne or redness when a different base or combination suits the patient better.",
+  "conditions": [
+   "Acne",
+   "Rosacea (off-label)",
+   "Other inflammatory skin conditions as prescribed"
+  ],
+  "serious": "Stop using it and get medical help right away for a severe rash, swelling of the face or throat, or blue or gray lips or skin, shortness of breath or unusual tiredness.",
+  "interactions": "Using benzoyl peroxide at the same time can turn the skin or hair temporarily orange or yellow. Oral trimethoprim-sulfamethoxazole can raise dapsone levels. Give your prescriber a full list of medicines and supplements.",
+  "pregnancy": "Talk to your prescriber if you are pregnant, planning pregnancy or breastfeeding before using dapsone on the skin.",
+  "tips": [
+   "Apply a thin layer to clean, dry skin as directed.",
+   "Avoid the eyes, mouth and inside of the nose.",
+   "Use a moisturizer and sunscreen as your prescriber recommends.",
+   "It can take several weeks to see improvement."
+  ],
+  "monitoring": "Your prescriber will check how your skin responds at follow-up visits.",
+  "faqs": [
+   [
+    "Can I use dapsone cream with benzoyl peroxide?",
+    "They can be used in the same routine, but applying them together can temporarily stain skin or hair orange; ask your prescriber how to space them."
+   ],
+   [
+    "How long until dapsone cream works for acne?",
+    "Many people see changes after several weeks of regular use."
+   ]
+  ],
+  "sideList": [
+   "Dryness",
+   "Redness",
+   "Oily skin",
+   "Peeling",
+   "Itching"
+  ]
+ },
+ {
+  "id": "lurasidone",
+  "name": "Lurasidone",
+  "cat": "BEHAV",
+  "catName": "Behavior, mood and sleep",
+  "aud": [
+   "people"
+  ],
+  "uses": "Schizophrenia and depression in bipolar disorder.",
+  "side": "Drowsiness, restlessness, nausea.",
+  "forms": [
+   "Oral liquid"
+  ],
+  "flavors": [],
+  "combos": [],
+  "n": 256,
+  "how": "Blocks certain dopamine and serotonin receptors in the brain, which helps steady mood and thinking.",
+  "avoid": "Older adults with dementia-related psychosis, and anyone taking strong CYP3A4 blockers such as ketoconazole or strong inducers such as rifampin.",
+  "flavorMore": [],
+  "drugClass": "Atypical antipsychotic",
+  "aka": [
+   "Latuda"
+  ],
+  "about": "Lurasidone is an atypical antipsychotic approved in the US in 2010 for schizophrenia and for depression in bipolar disorder in adults and some children and teens. It is taken once a day with food. The commercial form is a tablet; a compounded oral liquid can help people who can't swallow tablets or need a dose between tablet strengths.",
+  "conditions": [
+   "Schizophrenia",
+   "Depression in bipolar disorder (bipolar depression)"
+  ],
+  "serious": "Get medical help right away for high fever with stiff muscles and confusion, uncontrolled movements of the face or body, fainting, seizures, or new or worsening thoughts of suicide, especially in children, teens and young adults.",
+  "interactions": "Medicines that strongly change how the liver breaks it down, such as ketoconazole, clarithromycin, rifampin and carbamazepine, should not be used with it, and grapefruit can raise levels. Alcohol and sedatives can add to drowsiness. Give your prescriber a full list of medicines and supplements.",
+  "pregnancy": "Talk to your prescriber if you are pregnant, planning pregnancy or breastfeeding; don't stop it on your own.",
+  "tips": [
+   "Take it with a meal of at least 350 calories so it is absorbed properly.",
+   "Shake the liquid well and measure each dose with the syringe provided.",
+   "Stand up slowly and avoid getting overheated or dehydrated.",
+   "Don't stop it suddenly without talking to your prescriber."
+  ],
+  "monitoring": "Your prescriber will check how you are doing and may check weight, blood sugar and cholesterol over time, and look for any unusual movements.",
+  "faqs": [
+   [
+    "Why does lurasidone need to be taken with food?",
+    "It is absorbed much better with a meal, so taking it on an empty stomach can make it less effective."
+   ],
+   [
+    "Can I have grapefruit while taking lurasidone?",
+    "Avoid grapefruit and grapefruit juice, which can raise the amount of lurasidone in your body."
+   ]
+  ],
+  "sideList": [
+   "Drowsiness",
+   "Restlessness",
+   "Nausea",
+   "Shakiness or stiffness",
+   "Trouble sleeping"
+  ]
+ },
+ {
+  "id": "rifampin",
+  "name": "Rifampin",
+  "cat": "ABX",
+  "catName": "Infections and parasites",
+  "aud": [
+   "pets"
+  ],
+  "uses": "Resistant bacterial ear and skin infections in pets, in compounded topical ear drops as the veterinarian directs.",
+  "side": "Local irritation; orange-red staining of fur, skin and fabrics.",
+  "forms": [
+   "Solution"
+  ],
+  "flavors": [],
+  "combos": [
+   "Mupirocin"
+  ],
+  "n": 257,
+  "how": "Stops bacteria from making RNA, which they need to grow.",
+  "avoid": "Pets with a ruptured eardrum unless the veterinarian approves, and pets allergic to rifampin.",
+  "flavorMore": [],
+  "drugClass": "Rifamycin antibiotic",
+  "aka": [
+   "Rifampicin",
+   "Rifadin"
+  ],
+  "about": "Rifampin is a rifamycin antibiotic used since the 1960s. Veterinarians may turn to it for staph infections that resist other antibiotics, such as methicillin-resistant Staphylococcus pseudintermedius in dogs. In ear drops combined with mupirocin, it puts two antibiotics right at the infection.",
+  "conditions": [
+   "Resistant bacterial ear infections in dogs and cats",
+   "Methicillin-resistant staph (MRSP) infections",
+   "Bacterial skin infections"
+  ],
+  "serious": "Get veterinary help right away for a new head tilt, loss of balance, apparent hearing loss, or spreading redness or swelling after using the drops.",
+  "interactions": "Rifampin taken by mouth speeds up the breakdown of many medicines, but little is absorbed from ear drops. Give your pet's veterinarian a full list of medicines, supplements and flea or tick products.",
+  "petNotes": "Rifampin turns fluids and anything it touches orange-red. Protect bedding and light-colored fur and wash your hands after each use. Your veterinarian should confirm the eardrum is intact first.",
+  "tips": [
+   "Warm the bottle in your hands before use and massage the base of the ear after applying.",
+   "Clean the ear only as your veterinarian directs.",
+   "Finish the full course even if the ear looks better."
+  ],
+  "monitoring": "Your veterinarian will usually recheck the ear and may repeat an ear swab before stopping treatment.",
+  "faqs": [
+   [
+    "Why is my dog's ear orange after rifampin drops?",
+    "Rifampin is a red-orange medicine and stains skin, fur and fabric. The color is expected and fades after treatment."
+   ],
+   [
+    "Why combine rifampin with mupirocin?",
+    "Using two antibiotics with different actions can help against resistant staph infections."
+   ]
+  ],
+  "sideList": [
+   "Ear irritation",
+   "Redness",
+   "Orange-red staining",
+   "Head shaking"
+  ]
+ },
+ {
+  "id": "zinc-oxide",
+  "name": "Zinc oxide",
+  "cat": "SKIN",
+  "catName": "Skin and hair",
+  "aud": [
+   "people"
+  ],
+  "uses": "Protecting irritated skin, such as diaper rash and skin around an ostomy, often combined with other ingredients.",
+  "side": "Rare local irritation.",
+  "forms": [
+   "Ointment"
+  ],
+  "flavors": [],
+  "combos": [
+   "Cholestyramine",
+   "Nystatin"
+  ],
+  "n": 258,
+  "how": "Forms a protective barrier on the skin that keeps out moisture and irritants while the skin heals.",
+  "avoid": "Anyone allergic to an ingredient in the preparation. Do not use on deep or infected wounds unless directed.",
+  "flavorMore": [],
+  "drugClass": "Skin protectant",
+  "aka": [
+   "Zinc oxide paste"
+  ],
+  "about": "Zinc oxide is one of the oldest skin protectants and is found in many diaper rash creams and sunscreens. Prescribers sometimes ask for it compounded at a high strength with cholestyramine, which binds bile acids in stool, and nystatin, an antifungal, for severe diaper rash or skin irritated by frequent stools.",
+  "conditions": [
+   "Severe diaper rash",
+   "Skin irritation from frequent or loose stools",
+   "Skin around an ostomy",
+   "Minor skin irritation"
+  ],
+  "serious": "Call your prescriber if the rash spreads, bleeds, blisters, has pus, or does not start to improve within a few days, or if there is a fever.",
+  "interactions": "Zinc oxide on the skin is not known to interact with medicines taken by mouth. Give your prescriber a full list of medicines and other skin products you use.",
+  "pregnancy": "Very little zinc oxide is absorbed through the skin, but talk to your prescriber if you are pregnant, planning pregnancy or breastfeeding.",
+  "tips": [
+   "Clean the area gently and pat dry before applying a thick layer.",
+   "You don't need to scrub off all of the old layer at each change.",
+   "Wash your hands before and after use."
+  ],
+  "monitoring": "Your prescriber will check whether the skin is healing at follow-up.",
+  "faqs": [
+   [
+    "Why would zinc oxide be compounded with cholestyramine?",
+    "Cholestyramine binds bile acids in stool that can irritate the skin, so the combination can help with stubborn diaper rash."
+   ],
+   [
+    "Do I need to remove all the paste at each diaper change?",
+    "No. Gently wipe away stool and add more on top; scrubbing can irritate the skin."
+   ]
+  ],
+  "sideList": [
+   "Local irritation (rare)"
   ]
  }
 ]

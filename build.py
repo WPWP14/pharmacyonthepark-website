@@ -263,7 +263,7 @@ def write_hub(u,title,h1,intro,L,crumb_name,eyebrow,extra=''):
   body=('<div class="page on" id="p-hub"><section class="hero" style="padding-block:clamp(40px,6vw,64px)"><div class="wrap" style="grid-template-columns:1fr"><div class="lead" style="max-width:820px">'
         f'<p class="crumb"><a href="/medications/">Medication library</a> / {esc(crumb_name)}</p><span class="eyebrow">{esc(eyebrow)}</span><h1>{esc(h1)}</h1><p class="lede">{esc(intro)}</p>'
         '<div class="btns"><a class="btn primary" href="/contact/#send-sec"><svg><use href="#i-send"/></svg>Start with a prescription</a><a class="btn ghost" href="tel:+14079779779"><svg><use href="#i-phone"/></svg><span class="nw">407-977-9779</span></a></div></div></div></section>'
-        f'<section class="band" style="padding-block:28px 72px"><div class="wrap stack" style="gap:20px"><div class="libmeta"><span>{stat} · Last updated 10/6/26</span></div>{extra}'
+        f'<section class="band" style="padding-block:28px 72px"><div class="wrap stack" style="gap:20px"><div class="libmeta"><span>{stat} · Last updated 12/3/26</span></div>{extra}'
         '<div class="libgrid">'+''.join(card(x) for x in L)+'</div>'
         '<p class="note">General information about each active ingredient, not a description of any specific preparation. Compounded medications are not FDA-approved and are not commercially manufactured products and are prepared from a prescription. Uses listed may be off-label. Your prescriber or veterinarian decides whether a medication is right, the dose and the monitoring. Don\'t see a medication? Call us at <span class="nw">407-977-9779</span>.</p></div></section>'
         +browse_block(u)+'</div>\n\n')
