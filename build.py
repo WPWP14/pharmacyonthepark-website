@@ -130,7 +130,7 @@ esc=lambda x:x.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').repl
 _rate={"@type":"MonetaryAmount","value":"10.00","currency":"USD"}  # standard shipping, non-refrigerated items (owner, 12/3/26)
 _handling={"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"}
 LD_SHIPPING=[{"@type":"OfferShippingDetails","shippingRate":_rate,"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":"FL"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":_handling,"transitTime":{"@type":"QuantitativeValue","minValue":1,"maxValue":1,"unitCode":"DAY"}}},
-  {"@type":"OfferShippingDetails","shippingRate":_rate,"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":["ME","CO"]}}]  # transit time to ME/CO not confirmed yet
+  {"@type":"OfferShippingDetails","shippingRate":_rate,"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US","addressRegion":["ME","CO"]},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":_handling,"transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":3,"unitCode":"DAY"}}}]  # ME/CO transit 2-3 days (owner, 12/5/26)
 LD_RETURNS={"@type":"MerchantReturnPolicy","applicableCountry":"US","returnPolicyCategory":"https://schema.org/MerchantReturnNotPermitted","merchantReturnLink":DOMAIN+"/returns-and-refunds/"}
 for key,html in pages.items():
   title,desc=META[key]; url=DOMAIN+URL[key]; ld=[business]
