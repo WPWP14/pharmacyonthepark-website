@@ -39,7 +39,8 @@ os.makedirs('_preview',exist_ok=True); open('_preview/pharmacy-on-the-park.html'
 s=re.sub(r'\{\{LG:([a-z0-9-]+)\}\}',lambda m:'/logos/'+LOGOF[m.group(1)],s)
 DOMAIN='https://pharmacyonthepark.com'
 GA_ID='G-HS4GHY046F'   # Google Analytics 4 measurement ID (G-XXXXXXXXXX); leave empty to publish without tracking
-GA=(f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>\n' if GA_ID else '')
+# Automated browsers (navigator.webdriver) don't load Google Analytics, which keeps most bot visits out of the reports.
+GA=(f'<script>(function(){{if(navigator.webdriver)return;var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";document.head.appendChild(g);}})();</script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}",{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>\n' if GA_ID else '')
 shutil.rmtree('_site',ignore_errors=True); os.makedirs('_site')
 shutil.copy('src/logo.svg','_site/logo.svg'); shutil.copy('src/logo-dark.svg','_site/logo-dark.svg')
 s=s.replace('data:image/svg+xml;base64,'+LOGO_B64,'/logo.svg').replace('data:image/svg+xml;base64,'+LOGO_DARK_B64,'/logo-dark.svg')

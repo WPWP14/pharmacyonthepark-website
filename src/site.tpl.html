@@ -58,10 +58,18 @@ nav.main a.nl[aria-current="page"]{background:var(--park-blue);color:var(--on-bl
 /* ---------- mobile call bar ---------- */
 .callbar{display:none}
 @media (max-width:860px){
-  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(11,34,48,.08)}
+  .callbar{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(11,34,48,.08)}
   .callbar .btn{justify-content:center;padding:13px 8px;font-size:.92rem;white-space:nowrap}
+  .callbar .btn svg{flex:none}
+  @media (max-width:360px){.callbar .btn{font-size:.84rem;padding:12px 4px;gap:5px}}
   body{padding-bottom:78px}
 }
+
+/* ---------- drug page "ask us" box ---------- */
+.dask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin:22px 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.dask>div:first-child{flex:1 1 280px;display:flex;flex-direction:column;gap:4px}
+.dask>div:first-child span{color:var(--muted)}
+.dask .btns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 
 /* ---------- buttons ---------- */
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -842,7 +850,8 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
 
 <div class="callbar" aria-label="Quick actions">
   <a class="btn primary" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Call us</a>
-  <a class="btn ghost" href="#send"><svg><use href="#i-send"/></svg>Send Prescription</a>
+  <a class="btn ghost" href="#send"><svg><use href="#i-send"/></svg>Send Rx</a>
+  <a class="btn ghost" href="https://pharmacyonthepark.mobilescripts.com/index.php?request=" target="_blank" rel="noopener" aria-label="Refill prescriptions online"><svg><use href="#i-hist"/></svg>Refill</a>
 </div>
 
 <main>
@@ -858,6 +867,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
         <div class="btns">
           <a class="btn primary" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Call 407-977-9779</a>
           <a class="btn ghost" href="#send"><svg><use href="#i-send"/></svg>Send a Prescription</a>
+          <a class="btn ghost" href="https://pharmacyonthepark.mobilescripts.com/index.php?request=" target="_blank" rel="noopener"><svg><use href="#i-hist"/></svg>Refill Online</a>
         </div>
         <div class="quickinfo"><span><svg><use href="#i-clock"/></svg><span data-today>Mon–Fri 9–6 · Sat 9–noon</span></span><a href="https://www.google.com/maps/dir/?api=1&destination=784+S+Central+Ave+Oviedo+FL+32765" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>784 S. Central Ave · Get directions</a></div>
         <div class="trust">
@@ -3952,7 +3962,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
 </script>
 
 <script>
-// Google Analytics click events. Mark phone_click, send_rx_click, directions_click and generate_lead as key events in GA (Admin > Events).
+// Google Analytics click events. Mark phone_click, send_rx_click, directions_click, refill_click and generate_lead as key events in GA (Admin > Events).
 (function(){
   function ev(name,p){ try{ if(typeof window.gtag==='function') window.gtag('event',name,p||{}); }catch(e){} }
   window.__potpEvent=ev;
@@ -4211,6 +4221,7 @@ a.med.rel:hover{box-shadow:var(--shadow-lg)}
         '<h2 id="d-what">What is '+nm+'?</h2>'+(x.about?'<p>'+esc(x.about)+'</p>':'<p>'+esc(x.uses)+'</p>')+'<p>At Pharmacy on the Park, '+b+' is compounded in our pharmacy from a prescription, in the strength and form your '+who+' orders.</p>'+
 
         '<div class="dcallout"><b>Compounded medications are not FDA-approved and are not commercially manufactured products.</b> They are prepared for one patient from a valid prescription. Any use may be off-label, and your '+who+' decides whether it is right '+(petsOnly(x)?'for your pet':'for you')+'.'+(aka.length?' Brand names are listed only to help identify the ingredient; our compounded preparations are not the same as those FDA-approved products.':'')+'</div>'+
+        '<div class="dask"><div><b>Ask us about '+b+'.</b><span>A pharmacist can tell you about forms, flavors, price and timing, or help your '+who+' send the prescription.</span></div><div class="btns"><a class="btn primary sm" href="tel:+14079779779"><svg><use href="#i-phone"/></svg>Call <span class="nw">407-977-9779</span></a><a class="btn ghost sm" href="'+(STATIC?'/contact/#send-sec':'#send')+'"><svg><use href="#i-send"/></svg>Send a prescription</a></div></div>'+
         '<div class="dcard" id="d-use"><h3><svg><use href="#i-steth"/></svg>What is it used for?</h3>'+((x.conditions||[]).length?'<p>'+b+' may be prescribed for:</p><ul>'+x.conditions.map(function(c){ return '<li>'+esc(c)+'</li>'; }).join('')+'</ul>':'')+'<p>'+esc(x.uses)+' Some uses may be off-label. Your '+who+' determines the use, dose and monitoring.</p></div>'+
         '<div class="dcard" id="d-how"><h3><svg><use href="#i-flask"/></svg>Mechanism of action</h3><p>'+esc(x.how)+'</p></div>'+
         '<div class="dcard" id="d-used"><h3><svg><use href="#i-syringe"/></svg>Administration and dosing</h3><ul>'+usedHtml+((x.tips||[]).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join(''))+'</ul><p><b>Dosing:</b> the strength, amount and schedule are set by your '+who+' and printed on your label. Follow those directions and ask us if anything is unclear.</p>'+(x.monitoring?'<p><b>Monitoring:</b> '+esc(x.monitoring)+'</p>':'')+'</div>'+
