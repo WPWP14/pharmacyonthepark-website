@@ -94,6 +94,8 @@ SYNONYMS = {
     "ghk-cu": "ghk-cu", "gs-441524": "gs-441524", "gs 441524": "gs-441524",
     "abh": "abh-gel", "levetircateam": "levetiracetam", "thistile": "milk-thistle",
     "zinc": "zinc-oxide", "zinc oxide": "zinc-oxide", "atropine": "diphenoxylate-atropine", "lipoic acid": "alpha-lipoic-acid", "alpha lipoic acid": "alpha-lipoic-acid",
+    "hyluaronic acid": "hyaluronic-acid", "hyluaronic": "hyaluronic-acid", "lido": "lidocaine",
+    "trimeth": "sulfamethoxazole-trimethoprim",
 }
 
 # Words that are vehicles, flavors, packaging or units, not ingredients.
@@ -112,6 +114,8 @@ elixir drop drops flour rice tiny quarter scored scalp otic mucosal hypoallergen
 toothpaste wash mouth vegetarian green/black white/white quadtab orablend grilled milk lact
 cholesterol methylcellulose fos-a copasil
 glycerin propylene glycol lipoderm pentravan ora-plus syrup simple vehicle
+petrolatum maalox blue emu bottle glass jar injar sample suppositories mlcream mlear chic clea
+marshmellow pepp peppe suspen suspenion tabl trans transd tritur unfla unflavored versapr vitami mesy
 """.split())
 
 # Pharmacy-system dosage form words -> library form names.
